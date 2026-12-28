@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evaluación · Dra. Marina Cassella</title>
+<meta name="description" content="Consultorio de la Dra. Marina Cassella en Las Cañitas, CABA. Respondé cinco preguntas y coordiná tu evaluación por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Evaluación · Dra. Marina Cassella">
+<meta property="og:description" content="Respondé cinco preguntas y coordiná tu evaluación por WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3f0c20">
+<link rel="icon" href="media/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/* Identidad de su web (dramarinacassella.com.ar, 28/12/2026): bordó, dorado y marfil; Cormorant Garamond y Montserrat.
+   El dorado va solo sobre bordó: sobre marfil no se lee. Verde solo para WhatsApp. */
+:root{--bordo:#681737;--deep:#3f0c20;--oro:#e6c78c;--marfil:#fdfcf9;--rosa:#f8ebe9;--ink:#26121a;--ink2:#5c4a50;--line:#e3d7d3;--claro:#e9d5da;--wa:#17693f;--no:#8c3a2b;--hdr:60px;
+  --serif:"Cormorant Garamond",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16.5px/1.62 Montserrat,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--marfil);overflow-x:clip}
+h1,h2,h3,p,ul,ol,blockquote,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance}
+h1,h2{font-weight:500;line-height:1.06;letter-spacing:-.012em}
+h1{font-size:clamp(38px,10.4vw,72px)}
+h2{font-size:clamp(35px,9.2vw,58px)}
+h3{font-size:25px;font-weight:600;line-height:1.18}
+em{font-style:italic;color:var(--bordo)}
+.dark{background:linear-gradient(160deg,var(--bordo),var(--deep) 78%);color:#fff}
+.dark em{color:var(--oro)}
+.dark p{color:var(--claro)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #b8965a;outline-offset:3px}
+.wrap{width:min(1100px,100%);margin-inline:auto;padding-inline:22px}
+section{padding:78px 0}
+.lead{max-width:56ch;margin-top:18px;color:var(--ink2);text-wrap:pretty}
+.svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* borrador */
+.draftbar{display:none;background:#ffe9b0;color:#4a3800;font-size:13.5px;line-height:1.4;padding:8px 20px;text-align:center}
+.draft .draftbar{display:block}
+.draft .tbd{outline:1.5px dashed #d39a00;outline-offset:2px;border-radius:2px;background:#fff6dc;color:#4a3800}
+
+/* encabezado */
+.top{position:sticky;top:0;z-index:20;height:var(--hdr);display:flex;align-items:center;background:var(--deep);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top a{display:flex;align-items:center;gap:11px;font:500 21px/1 var(--serif);text-decoration:none;white-space:nowrap}
+.top img{width:46px;height:auto}
+.top small{color:var(--claro);font-size:13px;white-space:nowrap}
+.top::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--oro);transform:scaleX(var(--p,0));transform-origin:0 0}
+
+/* botones */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border:0;border-radius:2px;background:var(--oro);color:var(--deep);font-weight:600;text-decoration:none;cursor:pointer;line-height:1.25}
+.cta.wa{background:var(--wa);color:#fff;width:100%}
+.cta.line{background:none;color:var(--bordo);box-shadow:inset 0 0 0 1.5px var(--bordo)}
+
+/* primera pantalla */
+.hero{padding:22px 0 56px}
+.hero .wrap{display:grid;gap:16px;justify-items:start}
+.hero .pre{font-size:14px;color:var(--oro)}
+.hero .fine{font-size:14px}
+.hero .sub{text-wrap:pretty;max-width:46ch}
+.hero .cta{width:100%}
+.vid{position:relative;aspect-ratio:9/16;height:min(42dvh,430px);justify-self:center;border-radius:2px;background:var(--deep);box-shadow:0 0 0 1px var(--oro),0 0 0 9px #ffffff0d;margin:8px 0}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vgo{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(transparent 78%,#3f0c20f2);color:#fff;font-size:13.5px;font-weight:500;line-height:1.2;display:flex;justify-content:center;align-items:flex-end;gap:8px;padding:0 6px 9px;cursor:pointer}
+.vgo span{padding-bottom:7px}
+.vgo i{width:30px;height:30px;flex:none;border-radius:50%;background:var(--oro);color:var(--deep);display:grid;place-items:center}
+.vx,.vsnd{display:none;position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:#3f0c20cc;color:#fff;cursor:pointer;place-items:center}
+.vx{top:10px;right:10px;font-size:26px;line-height:1}.vsnd{left:10px;bottom:14px}
+.vbar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--oro)}
+.vbk{display:none;position:fixed;inset:0;background:#1d050eeb;z-index:40}
+.vbk.on{display:block}
+.vid.open{position:fixed;z-index:41;inset:0;margin:auto;height:min(84dvh,164vw);width:auto}
+.vid.open .vgo{display:none}.vid.open .vx,.vid.open .vsnd{display:grid}
+
+/* lo que se dice frente al espejo */
+.says{margin-top:34px}
+.says li{font:500 italic clamp(23px,6.1vw,32px)/1.28 var(--serif);color:var(--bordo);padding:19px 0;border-top:1px solid var(--line);text-wrap:pretty}
+.turn{margin-top:30px;font:500 clamp(28px,7.2vw,42px)/1.18 var(--serif);max-width:22ch;text-wrap:balance}
+
+/* protocolo: las cuatro capas se encienden a medida que se leen */
+#protocolo{overflow:clip}
+#protocolo .fig{position:sticky;top:var(--hdr);z-index:2;margin:26px -22px 0;padding:14px 22px 10px;background:#561230;border-block:1px solid #ffffff1f}
+#protocolo .fig svg{display:block;width:100%;height:150px}
+.capa path{fill:#e6c78c14;stroke:#e6c78c80;stroke-width:1.2;transition:fill .4s,stroke .4s}
+.capa text{font:500 25px var(--serif);fill:#e6c78ca6;transition:fill .4s}
+.capa.on path{fill:var(--oro);stroke:var(--oro)}
+.capa.on text{fill:#fff}
+.capas li{padding:30px 0;border-bottom:1px solid #ffffff24}
+.capas li:last-child{border:0}
+.capas small{display:block;font-size:14px;color:var(--oro);margin-bottom:5px}
+.capas h3{font-size:32px;font-weight:500}
+.capas p{margin-top:9px;max-width:46ch}
+.orden{padding-top:22px;border-top:1px solid var(--oro);max-width:54ch}
+
+/* primera consulta */
+.pasos{display:grid;gap:30px;margin-top:34px;counter-reset:s}
+.pasos li{counter-increment:s;display:grid;grid-template-columns:44px 1fr}
+.pasos li::before{content:counter(s);font:500 44px/.85 var(--serif);color:var(--bordo)}
+.pasos p{margin-top:6px;color:var(--ink2);max-width:46ch}
+.sala{margin-top:40px}
+.sala img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 46%}
+.sala figcaption{font-size:14.5px;color:var(--ink2);margin-top:10px}
+
+/* para quién */
+#para_vos{background:var(--rosa)}
+.fit{display:grid;gap:38px;margin-top:34px}
+.fit li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:13px 0;border-top:1px solid #dcc8c5;line-height:1.5}
+.fit h3{margin-bottom:14px}
+.fit svg{width:20px;height:20px;margin-top:2px;color:var(--wa)}
+.fit div+div svg{color:var(--no)}
+
+/* reseñas */
+.res{display:grid;gap:36px;margin-top:34px}
+.res blockquote{font:500 24px/1.34 var(--serif);text-wrap:pretty}
+.res figcaption{font-size:14.5px;color:var(--ink2);margin-top:12px}
+.res b{color:var(--ink);font-weight:600}
+
+/* la doctora */
+.doc .wrap{display:grid;gap:30px}
+.doc img{width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 0 0 1px var(--oro)}
+.doc p+p{margin-top:14px}
+.doc h2+p{margin-top:20px}
+.doc .data{margin-top:22px;padding-top:18px;border-top:1px solid #ffffff2e;display:grid;gap:9px;justify-items:start;font-size:15px;color:#fff}
+
+/* cuestionario */
+.eval{background:var(--rosa)}
+.eval .wrap{max-width:680px}
+.quiz{background:#fff;border-top:3px solid var(--bordo);padding:18px 18px 24px;margin-top:28px;box-shadow:0 22px 50px -30px #3f0c2080;scroll-margin-top:calc(var(--hdr) + 10px)}
+.quiz p{color:var(--ink2)}
+.qhead{display:flex;justify-content:space-between;align-items:center;min-height:36px;font-size:14px;color:var(--ink2)}
+.qhead button,.link{border:0;background:none;color:var(--bordo);font-weight:500;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.prog{height:3px;background:var(--line);margin:4px 0 20px}
+.prog i{display:block;height:100%;background:var(--bordo);transition:width .35s}
+.quiz .qt{font:600 27px/1.18 var(--serif);color:var(--ink);outline:0;text-wrap:balance}
+.quiz .qh{font-size:15px;margin-top:9px}
+.opts{display:grid;gap:9px;margin-top:18px}
+.opt{display:flex;align-items:center;gap:13px;text-align:left;width:100%;min-height:58px;padding:12px 15px;border:1.5px solid var(--line);border-radius:2px;background:#fff;font-weight:500;font-size:15.5px;line-height:1.35;cursor:pointer;transition:border-color .15s,background .15s}
+.opt::before{content:"";flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid #a08a90}
+.opt[aria-pressed=true]{border-color:var(--bordo);background:var(--rosa)}
+.opt[aria-pressed=true]::before{border:6px solid var(--bordo)}
+@media(hover:hover){.opt:hover{border-color:var(--bordo)}}
+.val{background:var(--rosa);padding:15px 17px;margin-bottom:20px;font-size:15px}
+.val dl{margin:0;display:grid;gap:10px}
+.val dl div+div{border-top:1px solid #dcc8c5;padding-top:10px}
+.val dt{color:var(--ink2);font-size:14px}
+.val dd{margin:0;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+label{display:block;font-size:14.5px;font-weight:500;margin-bottom:5px}
+input{width:100%;height:52px;font:inherit;padding:0 13px;border:1.5px solid #a08a90;border-radius:2px;background:#fff;color:var(--ink)}
+input[aria-invalid=true]{border-color:#b3261e}
+.err{color:#b3261e;font-size:14.5px;min-height:24px;margin-top:6px}
+.quiz .fine{font-size:13.5px;margin-top:12px;line-height:1.5}
+.bubble{background:#e6f3e2;color:#16301b;border-radius:10px 10px 2px 10px;padding:13px 15px;font-size:14.5px;line-height:1.5;margin:16px 0 8px;white-space:pre-line}
+.next{margin:20px 0 6px;display:grid;gap:10px;counter-reset:n}
+.next li{counter-increment:n;display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:15px;color:var(--ink2)}
+.next li::before{content:counter(n);font:600 21px/1.15 var(--serif);color:var(--bordo)}
+.qbody>*+.cta{margin-top:18px}
+
+/* dudas */
+.qa{margin-top:28px;border-top:1px solid var(--line);max-width:760px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:19px 40px 19px 0;font:600 22px/1.25 var(--serif);cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:15px;font:400 25px/1.2 Montserrat,sans-serif;color:var(--bordo)}
+details[open] summary::after{content:"–"}
+details p{padding:0 20px 22px 0;color:var(--ink2);max-width:62ch}
+.end{margin-top:36px}
+.end .cta{background:var(--bordo);color:#fff}
+
+footer{background:var(--deep);color:var(--claro);padding:40px 0 108px;font-size:14.5px}
+footer .wrap{display:grid;gap:14px}
+footer b{color:#fff;font:500 24px/1.2 var(--serif)}
+.sticky{position:fixed;inset:auto 0 0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--deep);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.sticky.on{transform:none;visibility:visible}
+.sticky .cta{width:100%}
+
+@media(max-width:380px){.top small{display:none}}
+@media(min-width:760px){
+  #consulta .wrap{display:grid;grid-template-columns:1fr minmax(0,400px);column-gap:72px;grid-template-rows:auto 1fr}
+  #consulta .pasos{align-self:start;gap:38px}
+  #consulta .sala{grid-column:2;grid-row:1/span 2;margin:0}
+  .fit{grid-template-columns:1fr 1fr;gap:56px}
+  .res{grid-template-columns:1.25fr 1fr 1fr;gap:44px}
+  .doc .wrap{grid-template-columns:minmax(0,380px) 1fr;gap:64px;align-items:center}
+  .quiz{padding:26px 34px 34px}
+  .sala img{aspect-ratio:4/5;object-position:50% 60%}
+}
+@media(min-width:900px){
+  section{padding:112px 0}
+  .hero{padding:52px 0 84px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) auto;column-gap:80px;row-gap:22px;align-content:center;grid-template-rows:1fr auto auto auto auto auto 1fr}
+  .hero .wrap>*{grid-column:1}
+  .hero .pre{grid-row:2}.hero h1{grid-row:3}.hero .sub{grid-row:4;font-size:18px}.hero .cta{grid-row:5;width:auto}.hero .fine{grid-row:6}
+  .hero .vid{grid-column:2;grid-row:1/-1;height:min(74vh,620px);margin:0 9px}
+  .vsnd{display:grid}
+  #espejo .wrap{display:grid;grid-template-columns:.8fr 1fr;column-gap:72px}
+  #espejo .says{margin-top:0;grid-row:1/span 2;grid-column:2}
+  #espejo .turn{align-self:end}
+  #protocolo .cols{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:30px}
+  #protocolo .fig{position:sticky;top:calc(var(--hdr) + 60px);align-self:start;margin:0;padding:0;background:none;border:0}
+  #protocolo .fig svg{height:420px}
+  .capas li{padding:44px 0}
+  .capas h3{font-size:40px}
+  .sticky{display:none}
+  footer{padding-bottom:48px}
+}
+.js .quiz .qbody{animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="draftbar" role="note">Borrador: lo marcado con línea punteada falta confirmarlo con la Dra. Cassella.</div>
+<header class="top" id="top"><div class="wrap"><a href="#inicio"><img src="media/logo.png" alt="" width="200" height="159">Dra. Marina Cassella</a><small>Las Cañitas</small></div></header>
+
+<main>
+<section class="hero dark" id="inicio"><div class="wrap">
+  <p class="pre" id="hPre"></p>
+  <h1 id="hTitle"></h1>
+  <div class="vid" id="vid"></div>
+  <a class="cta" id="ctaTop" href="#calificar">Ver si es para mí</a>
+  <p class="sub">Con el Protocolo CASS evalúo tu rostro capa por capa y armo un solo plan. Para que te veas como vos, más descansada.</p>
+  <p class="fine">Son cinco preguntas y coordinás por WhatsApp.</p>
+</div></section>
+
+<section id="espejo"><div class="wrap">
+  <h2>¿Alguna vez <em>te lo dijiste?</em></h2>
+  <ul class="says">
+    <li>“No me veo mal, pero siento que es momento de empezar a hacer algo.”</li>
+    <li>“Siento que perdí firmeza y luminosidad en la piel.”</li>
+    <li>“Me gustaría verme más fresca, pero que nadie note que me hice algo.”</li>
+    <li>“Ya me hice tratamientos y no vi resultados.”</li>
+  </ul>
+  <div class="turn"><p>Una arruga por acá, un poco de relleno por allá, las manchas aparte. <em>Y nada que lo unifique.</em></p></div>
+</div></section>
+
+<section class="dark" id="protocolo"><div class="wrap">
+  <h2>Cuatro capas, <em>un solo criterio</em></h2>
+  <p class="lead">El Protocolo CASS es el método con el que ordeno tu evaluación y tu tratamiento. No vendo procedimientos aislados: planifico una secuencia que se sostiene en el tiempo.</p>
+  <div class="cols">
+  <figure class="fig" aria-hidden="true"><svg viewBox="0 0 300 210" id="capas"></svg></figure>
+  <ol class="capas" id="capasTxt">
+    <li><small>Capa profunda</small><h3>Colágeno</h3><p>La base. Estimular y dar soporte a la estructura, para que el resto del tratamiento tenga sentido.</p></li>
+    <li><small>Capa de proporción</small><h3>Armonía</h3><p>Volumen preciso, solo donde hace falta. Equilibrio entre los rasgos, sin cambiar tu identidad.</p></li>
+    <li><small>Capa superficial</small><h3>Superficie</h3><p>Calidad de piel, luminosidad e hidratación. Lo que se percibe de cerca y a la luz del día.</p></li>
+    <li><small>Capa de movimiento</small><h3>Silencio</h3><p>Suavizar la expresión sin congelarla. Que el gesto siga siendo tuyo, más sereno.</p></li>
+  </ol>
+  </div>
+  <p class="orden">No hay un orden fijo ni un plan igual para todas. Según tu diagnóstico, el protocolo se acomoda a vos.</p>
+</div></section>
+
+<section id="consulta"><div class="wrap">
+  <h2>Tu primera consulta, <em>sin apuro</em></h2>
+  <ol class="pasos">
+    <li><div><h3>Me contás</h3><p>Respondés las preguntas de esta página y coordinamos un horario por WhatsApp.</p></div></li>
+    <li><div><h3>Te evalúo</h3><p>Una hora en el consultorio para entender tu rostro, qué te hiciste antes y qué buscás.</p></div></li>
+    <li><div><h3>Te explico el plan</h3><p>Qué te recomiendo, en qué orden, qué alternativas hay y lo que no conviene hacer. Decidís sin presión.</p></div></li>
+  </ol>
+  <figure class="sala"><img src="media/sala.jpg" alt="Consultorio con escritorio de madera, camilla y ventanal" width="571" height="1000" loading="lazy"><figcaption>El consultorio, en Migueletes 1188, 7.º A, Las Cañitas.</figcaption></figure>
+</div></section>
+
+<section id="para_vos"><div class="wrap">
+  <h2>No es <em>para todas</em></h2>
+  <p class="lead">Decir cuándo no conviene también es parte de mi trabajo.</p>
+  <div class="fit">
+    <div><h3>Es para vos si…</h3><ul id="fitSi"></ul></div>
+    <div><h3>No es para vos si…</h3><ul id="fitNo"></ul></div>
+  </div>
+</div></section>
+
+<section id="resenas"><div class="wrap">
+  <h2>Lo que dicen <em>mis pacientes</em></h2>
+  <p class="lead">Reseñas publicadas en Google.</p>
+  <div class="res">
+    <figure><blockquote>“Marina es una profesional excelente y, sobre todo, muy honesta. Escucha, evalúa y explica todo de una manera súper clara. […] Hace años que me atiendo con ella y realmente no la cambio por nadie.”</blockquote><figcaption><b>Romina G.</b></figcaption></figure>
+    <figure><blockquote>“Se acuerda el tratamiento escuchando lo que convendría realizar y el deseo del paciente. Nada que modifique exageradamente, el rostro de la persona. Muy confiable.”</blockquote><figcaption><b>Diana L.</b></figcaption></figure>
+    <figure><blockquote>“[…] con atención personalizada, escuchando al otro para ofrecer los tratamientos adecuados.”</blockquote><figcaption><b>Haydee P.</b></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="doc dark" id="dra"><div class="wrap">
+  <img src="media/retrato.jpg" alt="Dra. Marina Cassella" width="880" height="1100" loading="lazy">
+  <div>
+    <h2>No cambio caras. <em>Trabajo la identidad.</em></h2>
+    <p>Soy la Dra. Marina Cassella. Me especializo en mujeres exigentes, que perciben cambios que ya no las representan.</p>
+    <p>Antes de tratar algo, entiendo por qué está ahí. Muchas veces la mejor decisión es la más sutil. Prefiero explicarte por qué algo sí o no antes que ofrecerte una lista de procedimientos.</p>
+    <div class="data" id="data"></div>
+  </div>
+</div></section>
+
+<section class="eval" id="evaluacion"><div class="wrap">
+  <h2>¿Empezamos por <em>una evaluación?</em></h2>
+  <p class="lead">Contame qué buscás. Si el protocolo es para vos, coordinamos por WhatsApp.</p>
+  <div class="quiz" id="calificar" aria-live="polite" data-clarity-mask="true"></div>
+</div></section>
+
+<section id="dudas"><div class="wrap">
+  <h2>Antes de <em>decidir</em></h2>
+  <div class="qa" id="qa"></div>
+  <p class="end"><a class="cta" id="ctaEnd" href="#calificar">Ver si es para mí</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Dra. Marina Cassella</b><br>Medicina estética</p>
+  <p>Migueletes 1188, 7.º A, Las Cañitas, CABA</p>
+  <p><a class="tbd" href="#politica-de-privacidad">Política de privacidad</a></p>
+  <p>Los resultados varían según cada paciente. Toda indicación se define en consulta presencial.</p>
+  <p>Propuesta de RTN Digital Hub</p>
+</div></footer>
+<div class="sticky" id="sticky" aria-hidden="true"><a class="cta" href="#calificar" tabindex="-1">Ver si es para mí</a></div>
+
+<script>
+{
+/* ===== Configuración ===== */
+const CFG={
+  draft:true,                                // false para publicar: saca la barra y las marcas punteadas (lo hace publicar_vercel.sh)
+  revision:true,
+  wa:'',
+  webhook:'',
+  pixel:'',
+  metaEvento:'MC_Completo',                  // conversión (evento personalizado, sin parámetros). Solo sale con leads calificados
+  clarity:'',
+  /* LO CONFIRMA MARINA. Lo que quede vacío no se publica: en borrador aparece como dato que falta */
+  valor:{consulta:'$50.000. Se reintegran si hacés el tratamiento',protocolo:'',pago:'3 cuotas sin interés, miércoles y viernes'}, // los pasó por WhatsApp; falta su OK para mostrarlos. protocolo: 'desde $…'
+  dra:{matricula:'',anios:''},               // matricula:'M.N. …' · anios:'Más de 25 años de experiencia' (figura en su web, a confirmar)
+  video:{src:'media/dra.mp4',poster:'media/dra.jpg'}, // reel «Tratamientos sueltos», gancho A, editado el 17/12
+  ig:'https://www.instagram.com/dra.marinacassella/'
+};
+/* Variantes por anuncio, con códigos NEUTROS (Meta lee la URL: nada de tratamientos ni zonas del cuerpo).
+   ?v=a cara cansada · ?v=b miedo a que se note · ?v=c no quiere cambiar sus rasgos · sin parámetro = general */
+const VAR={
+  general:{pre:'Protocolo CASS · Medicina estética',h:'Dejá de sumar *tratamientos sueltos*'},
+  a:{pre:'Protocolo CASS · Medicina estética',h:'La cara cansada no es edad, *es estructura*'},
+  b:{pre:'Protocolo CASS · Medicina estética',h:'La mejor estética *no se nota.* Se percibe'},
+  c:{pre:'Protocolo CASS · Medicina estética',h:'Verte mejor *sin dejar de ser vos*'}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mark=t=>esc(t).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(CFG.draft)document.body.classList.add('draft');
+const qs=new URLSearchParams(location.search);
+const vkey=Object.hasOwn(VAR,qs.get('v')||'')?qs.get('v'):'general',V=VAR[vkey];
+$('#hPre').textContent=V.pre;$('#hTitle').innerHTML=mark(V.h);
+$('#data').innerHTML=[[CFG.dra.matricula,'Matrícula: a confirmar'],[CFG.dra.anios,'Años de experiencia: su web dice más de 25, a confirmar']].map(([v,falta])=>v?`<span>${esc(v)}</span>`:CFG.draft?`<span class="tbd">${falta}</span>`:'').join('')||'<span>Consultorio en Las Cañitas, CABA</span>';
+
+/* ===== medición =====
+   A Meta no va nada de salud: nombres neutros, sin parámetros, una vez por visita y sin los eventos automáticos del píxel */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const sha=async s=>{if(!s||!window.crypto||!crypto.subtle)return '';const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const normName=s=>String(s).toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
+let origen={};
+try{origen=JSON.parse(sessionStorage.getItem('mc-origen')||'{}')}catch(e){}
+['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(k=>{if(qs.get(k)){origen[k]=qs.get(k);if(k==='fbclid')origen.fbclid_t=Date.now()}});
+try{sessionStorage.setItem('mc-origen',JSON.stringify(origen))}catch(e){}
+const XID=(()=>{try{let v=localStorage.getItem('mc-xid');if(!v){v='mc-'+uid();localStorage.setItem('mc-xid',v)}return v}catch(e){return 'mc-'+uid()}})();
+const cookie=n=>decodeURIComponent((document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'');
+const fbc=()=>cookie('_fbc')||(origen.fbclid?`fb.1.${origen.fbclid_t||Date.now()}.${origen.fbclid}`:'');
+if(CFG.pixel&&!window.fbq){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set','autoConfig',false,CFG.pixel); // si no, manda solo el texto de los botones, que habla de salud
+  fbq.disablePushState=true;
+  fbq('init',CFG.pixel);fbq('track','PageView');
+}
+window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+if(CFG.clarity){const t=document.createElement('script');t.async=1;t.src='https://www.clarity.ms/tag/'+encodeURIComponent(CFG.clarity);document.head.appendChild(t)}
+window.dataLayer=window.dataLayer||[];
+const META={quiz_start:'MC_Inicio',form_view:'MC_UltimoPaso',quiz_exit:'MC_Cierre'};
+const ya=new Set(),oyo=new Set();
+const dl=(ev,p={})=>{dataLayer.push(Object.assign({event:ev,variante:vkey},p));
+  let n=META[ev];
+  if(ev==='quiz_exit'&&p.motivo==='cuando')n='MC_MasAdelante';
+  if(ev==='seccion_vista'&&p.seccion==='para_vos')n='MC_Recorrido';
+  if(ev==='video_sonido'||(ev==='video_progress'&&p.video_pct===50)){oyo.add(ev);if(oyo.size===2)n='MC_Video50'}
+  try{if(n&&!ya.has(n)&&window.fbq){ya.add(n);fbq('trackCustom',n)}}catch(e){}
+  try{clarity('event',ev==='seccion_vista'?'seccion_'+p.seccion:ev);if(p.motivo)clarity('set','cierre',p.motivo);if(p.prioridad)clarity('set','prioridad',String(p.prioridad))}catch(e){}};
+try{clarity('set','variante',vkey);['utm_source','utm_campaign','utm_content'].forEach(k=>{if(origen[k])clarity('set',k,origen[k])})}catch(e){}
+{const wait=new Map(),seen=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(seen.has(id))return;
+  if(e.isIntersecting)wait.set(id,setTimeout(()=>{seen.add(id);dl('seccion_vista',{seccion:id})},700));else clearTimeout(wait.get(id))}),{rootMargin:'-45% 0px -50% 0px'});
+ $$('main>section[id]').forEach(s=>io.observe(s))}
+
+/* ===== video: arranca mudo (tiene subtítulos); en el celular se abre grande al tocarlo ===== */
+{const box=$('#vid'),v=document.createElement('video');
+ Object.assign(v,{src:CFG.video.src,poster:CFG.video.poster,muted:true,autoplay:!calm,loop:true,playsInline:true,preload:'metadata'});v.setAttribute('playsinline','');v.setAttribute('muted','');
+ const ON='<svg class="svg" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',OFF='<svg class="svg" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>';
+ const mk=(c,l,h)=>{const b=document.createElement('button');b.type='button';b.className=c;b.setAttribute('aria-label',l);b.innerHTML=h;return b};
+ const go=mk('vgo','Ver el video de la Dra. Marina Cassella, con sonido','<i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></i><span>Ver con sonido</span>'),x=mk('vx','Cerrar el video','×'),snd=mk('vsnd','Activar el sonido',OFF),bar=document.createElement('i'),bk=document.createElement('div');
+ bar.className='vbar';bk.className='vbk';document.body.append(bk);box.append(v,bar,go,snd,x);
+ const big=()=>matchMedia('(min-width:900px)').matches;let heard=false;
+ const sound=on=>{if(on&&!heard){heard=true;v.currentTime=0;v.loop=false;dl('video_sonido')}v.muted=!on;if(on)v.play().catch(()=>{});snd.innerHTML=on?ON:OFF;snd.setAttribute('aria-label',on?'Silenciar':'Activar el sonido')};
+ const open=on=>{box.classList.toggle('open',on);bk.classList.toggle('on',on);sound(on);(on?x:go).focus({preventScroll:true})};
+ go.onclick=()=>{if(big()){go.remove();sound(true);snd.focus({preventScroll:true})}else open(true)};
+ x.onclick=bk.onclick=()=>open(false);snd.onclick=()=>{if(big())go.remove();sound(v.muted)};
+ addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')open(false);if(e.key==='Tab'){e.preventDefault();(document.activeElement===x?snd:x).focus()}});
+ addEventListener('resize',()=>{if(big()&&box.classList.contains('open'))open(false)});
+ const sent=new Set();v.addEventListener('timeupdate',()=>{if(!v.duration)return;const p=v.currentTime/v.duration*100;bar.style.width=p+'%';for(const m of[25,50,75,95])if(heard&&p>=m&&!sent.has(m)){sent.add(m);dl('video_progress',{video_pct:m})}});
+}
+
+/* ===== las cuatro capas: de abajo hacia arriba, Colágeno, Armonía, Silencio y Superficie ===== */
+{const L=[['C',150],['A',108],['S',24],['S',66]]; // letra y altura, en el orden del texto
+ $('#capas').innerHTML=[0,1,3,2].map(i=>`<g class="capa" data-i="${i}"><path d="M150 ${L[i][1]-20} 262 ${L[i][1]+14} 150 ${L[i][1]+48} 38 ${L[i][1]+14}z"/><text x="276" y="${L[i][1]+22}">${L[i][0]}</text></g>`).join('');
+ const li=[...$('#capasTxt').children],set=i=>$$('.capa').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));set(0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(li.indexOf(e.target))}),{rootMargin:'-54% 0px -45% 0px'});li.forEach(x=>io.observe(x))}
+
+/* ===== listas: salen de lo que respondió Marina sobre su paciente ideal (26/11) ===== */
+const SI='<svg class="svg" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',NO='<svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+$('#fitSi').innerHTML=['Querés verte más fresca y descansada, no distinta.','Preferís un plan con criterio médico antes que un procedimiento suelto.','Ya te hiciste tratamientos y sentís que falta algo que los ordene.','Querés empezar a cuidarte y no sabés por dónde.'].map(t=>`<li>${SI}<span>${t}</span></li>`).join('');
+$('#fitNo').innerHTML=['Buscás un cambio exagerado, o de un día para el otro.','Querés el rostro o el tratamiento de otra persona.','Preferís no pasar por una evaluación médica.','Elegís solo por precio o por promoción.'].map(t=>`<li>${NO}<span>${t}</span></li>`).join('');
+const QA=[
+  ['¿Se va a notar que me hice algo?','Busco que el resultado se vea en tu rostro y no en la intervención. Cuido tus rasgos y tu expresión, y en la consulta te explico qué se puede mejorar y cuáles son los límites.'],
+  ['Ya me hice tratamientos y no vi resultados. ¿Por qué esto sería distinto?','Primero hay que entender qué te hiciste, con qué producto y qué esperabas. Por eso empiezo por la evaluación: recién ahí te digo si te conviene avanzar y con qué.'],
+  ['¿Cuánto sale?',CFG.valor.consulta||CFG.valor.protocolo?'Los valores de referencia están en la última pregunta del cuestionario. El de tu plan depende de lo que necesites, y lo sabés en la consulta, antes de decidir.':'Depende de lo que necesites. Lo sabés en la consulta, antes de decidir.'],
+  ['¿Cuántas sesiones voy a necesitar?','Depende de tu diagnóstico. Suele ser un plan por etapas: en la consulta te digo cuántas, con qué intervalos y qué mantenimiento esperar.'],
+  ['¿Duele? ¿Puedo hacer vida normal después?','Cambia según el tratamiento. Antes de empezar te cuento qué molestias podés sentir, qué usamos para que estés cómoda y qué cuidados hay que tener después, así te organizás.'],
+  ['¿No soy muy joven para esto? ¿O ya es tarde?','No hay una edad para empezar. Depende de tu piel, de lo que necesitás y de lo que buscás.']
+];
+$('#qa').innerHTML=QA.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+$$('#qa details').forEach((d,i)=>d.addEventListener('toggle',()=>{if(d.open)dl('duda_abierta',{duda:i+1})}));
+
+/* ===== cuestionario =====
+   A WhatsApp llega solo quien busca un resultado natural, puede venir a Las Cañitas, quiere empezar en las próximas
+   semanas y puede hacer la inversión. El resto recibe una respuesta honesta y su Instagram.
+   no = {opción: texto} cierra el recorrido. wa = cómo se dice en el mensaje */
+const Q=[
+ {k:'tema',t:'¿Qué te gustaría mejorar?',o:['Me veo cansada','Perdí firmeza','Las manchas o la calidad de mi piel','Me hice varias cosas y me falta algo'],
+  wa:['me veo cansada','perdí firmeza','las manchas o la calidad de la piel','me hice varios tratamientos y siento que falta algo']},
+ {k:'busca',t:'¿Qué resultado buscás?',o:['Verme mejor sin que se note','Empezar a cuidarme y prevenir','Un cambio grande y rápido'],wa:['verme mejor sin que se note','empezar a cuidarme y prevenir'],
+  no:{2:'Trabajo con cambios progresivos y discretos, así que no soy la médica indicada para lo que buscás. Prefiero decírtelo ahora.'}},
+ {k:'lugar',t:'La evaluación es presencial, en Las Cañitas. ¿Podés venir?',o:['Sí, vivo o trabajo en CABA o zona norte','Vivo más lejos, pero puedo viajar','No puedo ir hasta ahí'],wa:['sí, CABA o zona norte','vivo más lejos, pero puedo viajar'],
+  no:{2:'Para armar tu plan necesito evaluarte en persona. Si más adelante podés venir a Las Cañitas, escribime por acá.'}},
+ {k:'cuando',t:'¿Cuándo te gustaría empezar?',o:['Lo antes posible','En las próximas semanas','Solo estoy averiguando'],wa:['lo antes posible','en las próximas semanas'],
+  no:{2:'Está bien tomarse el tiempo. En mi Instagram cuento cómo trabajo. Cuando quieras avanzar, volvé y coordinamos.'}},
+ {k:'pago',valor:true,t:'¿Podés hacer esta inversión?',h:'El protocolo es un plan por etapas, de atención particular. El valor final depende de tu diagnóstico.',o:['Sí, puedo','Sí, en cuotas','Por ahora no'],wa:['puedo hacerla','puedo hacerla, en cuotas'],
+  no:{2:'Prefiero que lo sepas antes de venir. Si más adelante querés avanzar, escribime por acá.'}}
+];
+const st={i:0,a:{},fn:'',ln:'',exit:null,done:false,touched:false};
+/* prioridad: 1 = lo antes posible · 2 = en las próximas semanas. Las dos cuentan como conversión */
+const prio=()=>st.a.cuando===0?1:2;
+const says=k=>Q.find(x=>x.k===k).wa[st.a[k]];
+/* el CRM une el envío con el chat por «Hola, soy Nombre Apellido.»: ese comienzo no se cambia */
+const msg=()=>`Hola, soy ${st.fn} ${st.ln}. Quiero coordinar una evaluación por el Protocolo CASS (vengo de la web).\n\n• Me gustaría mejorar: ${says('tema')}\n• Busco: ${says('busca')}\n• Puedo ir a Las Cañitas: ${says('lugar')}\n• Quiero empezar: ${says('cuando')}\n• Inversión: ${says('pago')}`;
+const waUrl=()=>CFG.revision?'#':`https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg())}`;
+const WAI='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>';
+const valor=()=>{const c=CFG.valor,f=[['Evaluación de una hora',c.consulta,''],['Protocolo CASS',c.protocolo,'desde $… (falta el valor)'],['Facilidades de pago',c.pago,'']].filter(x=>x[1]||(CFG.draft&&x[2]));
+  return f.length?`<div class="val"><dl>${f.map(x=>`<div><dt>${x[0]}</dt><dd><span class="tbd">${esc(x[1]||x[2])}</span></dd></div>`).join('')}</dl></div>`:''};
+const send=async()=>{
+  const p=prio(),id='lead-'+uid();
+  const ud={fn:await sha(normName(st.fn)),ln:await sha(normName(st.ln)),country:await sha('ar'),external_id:await sha(XID)};
+  Object.keys(ud).forEach(k=>{if(!ud[k])delete ud[k]});
+  if(window.fbq&&CFG.pixel){fbq('init',CFG.pixel,ud);fbq('trackCustom',CFG.metaEvento,{},{eventID:id})}
+  /* al CRM, solo lo que hace falta para unir el chat y medir el anuncio: ninguna respuesta. Va como texto: con
+     application/json el navegador pide permiso antes (CORS) y el envío se pierde al abrir WhatsApp */
+  if(CFG.webhook){const crm=JSON.stringify({token:'MC-WEB-'+(vkey==='general'?'G':vkey.toUpperCase())+'-'+uid().toUpperCase(),nombre:st.fn,apellido:st.ln,externalId:ud.external_id,
+      fbc:fbc()||undefined,fbp:cookie('_fbp')||undefined,gclid:origen.gclid,landingUrl:location.origin+'/',
+      utm_source:origen.utm_source,utm_medium:origen.utm_medium,utm_campaign:origen.utm_campaign,utm_content:origen.utm_content,utm_term:origen.utm_term,
+      evento:{nombre:CFG.metaEvento,id}});
+    try{navigator.sendBeacon(CFG.webhook,crm)||fetch(CFG.webhook,{method:'POST',body:crm,keepalive:true,mode:'no-cors'}).catch(()=>{})}catch(e){}}
+  dl('lead_qualified',{prioridad:p});
+};
+const box=$('#calificar');let formSeen=false;
+const draw=()=>{
+  const n=st.i,q=Q[n];let h;
+  if(st.exit!=null)h=`<div class="qbody"><p class="qt" id="qt" tabindex="-1">Gracias por contarme.</p><p class="qh">${esc(st.exit)}</p><a class="cta line" href="${CFG.ig}" rel="noopener">Ver mi Instagram</a><br><button type="button" class="link" id="qUndo">Cambiar mi respuesta</button></div>`;
+  else if(st.done)h=`<div class="qbody"><p class="qt" id="qt" tabindex="-1">${esc(st.fn)}, falta un paso: enviá el mensaje.</p>
+    <p class="qh" id="retry">${CFG.revision?'Versión de revisión: en la página publicada se abre WhatsApp con este mensaje.':'¿No se abrió WhatsApp? Tocá el botón.'}</p>
+    <div class="bubble">${esc(msg())}</div>
+    <a class="cta wa" id="qWa" href="${esc(waUrl())}" rel="noopener">${WAI}Enviar por WhatsApp</a>
+    <ol class="next"><li>Te respondemos por WhatsApp y coordinamos día y horario.</li><li>Venís a la evaluación, en Migueletes 1188, 7.º A.</li><li>Te explico tu plan y decidís sin presión.</li></ol>
+    <button type="button" class="link" id="qReset">Empezar de nuevo</button></div>`;
+  else{
+    h=`<div class="qhead"><span>${q?`Pregunta ${n+1} de ${Q.length}`:'Último paso'}</span>${n?'<button type="button" id="qBack">Volver</button>':''}</div><div class="prog"><i style="width:${Math.round((n+1)/(Q.length+1)*100)}%"></i></div><div class="qbody">`;
+    if(q)h+=`${q.valor?valor():''}<p class="qt" id="qt" tabindex="-1">${q.t}</p>${q.h?`<p class="qh">${q.h}</p>`:''}<div class="opts" role="group" aria-labelledby="qt">${q.o.map((x,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${st.a[q.k]===i}"><span>${x}</span></button>`).join('')}</div>`;
+    else h+=`<p class="qt" id="qt" tabindex="-1">La evaluación es para vos. ¿Cómo te llamás?</p><p class="qh">Se abre WhatsApp con tus respuestas listas para enviar.</p>
+      <form id="qForm" novalidate><div class="row2"><div><label for="fn">Nombre</label><input id="fn" autocomplete="given-name" autocapitalize="words" value="${esc(st.fn)}"></div><div><label for="ln">Apellido</label><input id="ln" autocomplete="family-name" autocapitalize="words" value="${esc(st.ln)}"></div></div>
+      <div class="err" id="qErr" role="alert"></div><button class="cta wa" type="submit">${WAI}Enviar por WhatsApp</button>
+      <p class="fine">Al enviar, aceptás que el consultorio use estos datos para responder tu consulta y medir sus anuncios, según su <a class="tbd" href="#politica-de-privacidad">política de privacidad</a>.</p></form>`;
+    h+='</div>';
+  }
+  box.innerHTML=h;
+  if(st.touched){$('#qt').focus({preventScroll:true});const r=box.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.45)box.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(!st.touched){st.touched=true;dl('quiz_start')}
+    const i=+b.dataset.i;st.a[q.k]=i;box.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.disabled=true});
+    dl('quiz_step',{paso:q.k});
+    setTimeout(()=>{if(q.no&&i in q.no){st.exit=q.no[i];dl('quiz_exit',{motivo:q.k})}else st.i++;draw()},calm?0:200)});
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on('#qBack',()=>{st.i--;draw()});on('#qUndo',()=>{st.exit=null;draw()});
+  on('#qReset',()=>{Object.assign(st,{i:0,a:{},done:false,exit:null});draw()});
+  on('#qWa',e=>{if(CFG.revision){e.preventDefault();$('#retry').textContent='Versión de revisión: acá se abriría WhatsApp. No se envía nada.'}else dl('contact_whatsapp',{prioridad:prio()})});
+  const f=$('#qForm');if(!f)return;
+  if(!formSeen){formSeen=true;dl('form_view')}
+  f.oninput=()=>{st.fn=$('#fn').value.trim();st.ln=$('#ln').value.trim()};
+  f.onsubmit=async e=>{e.preventDefault();f.oninput();
+    const bad=[['fn','Escribí tu nombre.'],['ln','Escribí tu apellido.']].filter(x=>st[x[0]].length<2);
+    ['fn','ln'].forEach(k=>$('#'+k).setAttribute('aria-invalid',bad.some(x=>x[0]===k)));
+    if(bad.length){$('#qErr').textContent=bad[0][1];$('#'+bad[0][0]).focus();return}
+    f.querySelector('[type=submit]').disabled=true;
+    await send();st.done=true;draw();
+    /* 300 ms: alcanza para que salgan el píxel y el CRM antes de abrir WhatsApp */
+    if(!CFG.revision)setTimeout(()=>{dl('contact_whatsapp',{prioridad:prio(),auto:true});location.href=waUrl()},300)};
+};
+draw();
+
+/* ===== avance y botón fijo ===== */
+const bar=$('#top');addEventListener('scroll',()=>bar.style.setProperty('--p',Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))),{passive:true});
+{const see=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>see.set(e.target,e.isIntersecting));const on=![...see.values()].some(Boolean),s=$('#sticky');s.classList.toggle('on',on);s.setAttribute('aria-hidden',!on);s.firstElementChild.tabIndex=on?0:-1});
+ [box,$('#ctaTop'),$('#ctaEnd')].forEach(e=>io.observe(e))}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#calificar"]');if(a)dl('cta_click',{ubicacion:a.closest('#sticky')?'barra_fija':a.id==='ctaTop'?'inicio':'cierre'})});
+}
+</script>
+</body>
+</html>
