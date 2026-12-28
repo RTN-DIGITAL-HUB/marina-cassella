@@ -12,20 +12,21 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#3f0c20">
 <link rel="icon" href="media/logo.png">
+<link rel="preload" as="image" href="media/dra.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap">
 <style>
 /* Identidad de su web (dramarinacassella.com.ar, 28/12/2026): bordó, dorado y marfil; Cormorant Garamond y Montserrat.
    El dorado va solo sobre bordó: sobre marfil no se lee. Verde solo para WhatsApp. */
-:root{--bordo:#681737;--deep:#3f0c20;--oro:#e6c78c;--marfil:#fdfcf9;--rosa:#f8ebe9;--ink:#26121a;--ink2:#5c4a50;--line:#e3d7d3;--claro:#e9d5da;--wa:#17693f;--no:#8c3a2b;--hdr:60px;
+:root{--bordo:#681737;--deep:#3f0c20;--oro:#e6c78c;--marfil:#fdfcf9;--rosa:#f8ebe9;--ink:#26121a;--ink2:#5c4a50;--line:#e3d7d3;--claro:#e9d5da;--noche:#260713;--wa:#17693f;--no:#8c3a2b;--hdr:56px;
   --serif:"Cormorant Garamond",Georgia,serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);-webkit-text-size-adjust:100%}
 body{margin:0;font:400 16.5px/1.62 Montserrat,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--marfil);overflow-x:clip}
 h1,h2,h3,p,ul,ol,blockquote,figure{margin:0;padding:0}
 ul,ol{list-style:none}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--serif);text-wrap:balance}
 h1,h2{font-weight:500;line-height:1.06;letter-spacing:-.012em}
 h1{font-size:clamp(38px,10.4vw,72px)}
@@ -59,47 +60,84 @@ section{padding:78px 0}
 /* botones */
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border:0;border-radius:2px;background:var(--oro);color:var(--deep);font-weight:600;text-decoration:none;cursor:pointer;line-height:1.25}
 .cta.wa{background:var(--wa);color:#fff;width:100%}
+.cta:not(.line){position:relative;overflow:clip}
+.cta:not(.line)::after{content:"";position:absolute;inset:0 auto 0 -45%;width:32%;background:linear-gradient(90deg,transparent,#ffffff59,transparent);transform:skewX(-18deg);animation:brillo 6s 2s infinite}
+@keyframes brillo{0%,78%{left:-45%}100%{left:125%}}
 .cta.line{background:none;color:var(--bordo);box-shadow:inset 0 0 0 1.5px var(--bordo)}
 
-/* primera pantalla */
-.hero{padding:22px 0 56px}
-.hero .wrap{display:grid;gap:16px;justify-items:start}
-.hero .pre{font-size:14px;color:var(--oro)}
+/* primera pantalla: seda bordó en movimiento (WebGL chico; sin WebGL queda el degradé) */
+.seda{position:relative;isolation:isolate}
+.seda canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero{padding:14px 0 52px}
+.hero .wrap{display:grid;gap:10px;justify-items:center;text-align:center}
+.hero .pre{font-size:14px;line-height:1.3;color:var(--oro)}
+.hero h1{font-size:clamp(31px,9vw,72px)}
+.confia{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px;line-height:1.5;color:#fff;margin:8px 0 4px}
+.confia span{display:inline-flex;align-items:center;gap:6px}
+.confia svg{width:15px;height:15px;color:var(--oro)}
 .hero .fine{font-size:14px}
-.hero .sub{text-wrap:pretty;max-width:46ch}
+.hero .sub{text-wrap:balance;max-width:42ch}
 .hero .cta{width:100%}
-.vid{position:relative;aspect-ratio:9/16;height:min(42dvh,430px);justify-self:center;border-radius:2px;background:var(--deep);box-shadow:0 0 0 1px var(--oro),0 0 0 9px #ffffff0d;margin:8px 0}
+.vid{position:relative;aspect-ratio:9/16;height:clamp(250px,min(65svh,100svh - 272px),640px);background:var(--deep);margin:9px 0}
+.vid::before{content:"";position:absolute;inset:-9px;border:1px solid #e6c78c8c;pointer-events:none}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vgo{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(transparent 78%,#3f0c20f2);color:#fff;font-size:13.5px;font-weight:500;line-height:1.2;display:flex;justify-content:center;align-items:flex-end;gap:8px;padding:0 6px 9px;cursor:pointer}
-.vgo span{padding-bottom:7px}
-.vgo i{width:30px;height:30px;flex:none;border-radius:50%;background:var(--oro);color:var(--deep);display:grid;place-items:center}
+.vgo{position:absolute;inset:0;width:100%;border:0;background:none;color:#fff;font-size:15px;font-weight:600;line-height:1.2;display:flex;justify-content:center;align-items:flex-start;padding:12px 0 0;cursor:pointer}
+.vgo span{display:flex;align-items:center;gap:9px;padding:6px 16px 6px 6px;border-radius:30px;background:#3f0c20e6;white-space:nowrap}
+.vgo i{width:34px;height:34px;flex:none;border-radius:50%;background:var(--oro);color:var(--deep);display:grid;place-items:center}
 .vx,.vsnd{display:none;position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:#3f0c20cc;color:#fff;cursor:pointer;place-items:center}
 .vx{top:10px;right:10px;font-size:26px;line-height:1}.vsnd{left:10px;bottom:14px}
 .vbar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--oro)}
 .vbk{display:none;position:fixed;inset:0;background:#1d050eeb;z-index:40}
 .vbk.on{display:block}
 .vid.open{position:fixed;z-index:41;inset:0;margin:auto;height:min(84dvh,164vw);width:auto}
+/* la sección tiene su propio plano (.seda): con el video abierto pasa entera al frente */
+.hero:has(.vid.open){z-index:50}
 .vid.open .vgo{display:none}.vid.open .vx,.vid.open .vsnd{display:grid}
 
-/* lo que se dice frente al espejo */
-.says{margin-top:34px}
-.says li{font:500 italic clamp(23px,6.1vw,32px)/1.28 var(--serif);color:var(--bordo);padding:19px 0;border-top:1px solid var(--line);text-wrap:pretty}
-.turn{margin-top:30px;font:500 clamp(28px,7.2vw,42px)/1.18 var(--serif);max-width:22ch;text-wrap:balance}
+/* escenas: la pantalla queda fija y el contenido avanza con el dedo.
+   Sin JavaScript o con «reducir movimiento» son listas comunes */
+.noche{background:var(--noche);color:#fff}
+.noche em{color:var(--oro)}
+.noche p{color:var(--claro)}
+.mueve .escena{padding:0}
+.mueve .fijo{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));overflow:clip}
+.mueve .cuadros{display:grid}
+.mueve .cuadro{grid-area:1/1;opacity:0;transform:translateY(calc(var(--d,1)*34px));transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.mueve .cuadro.on{opacity:1;transform:none;pointer-events:auto}
+.mueve .cuadro.antes{--d:-1}
 
-/* protocolo: las cuatro capas se encienden a medida que se leen */
-#protocolo{overflow:clip}
-#protocolo .fig{position:sticky;top:var(--hdr);z-index:2;margin:26px -22px 0;padding:14px 22px 10px;background:#561230;border-block:1px solid #ffffff1f}
-#protocolo .fig svg{display:block;width:100%;height:150px}
-.capa path{fill:#e6c78c14;stroke:#e6c78c80;stroke-width:1.2;transition:fill .4s,stroke .4s}
-.capa text{font:500 25px var(--serif);fill:#e6c78ca6;transition:fill .4s}
-.capa.on path{fill:var(--oro);stroke:var(--oro)}
-.capa.on text{fill:#fff}
-.capas li{padding:30px 0;border-bottom:1px solid #ffffff24}
-.capas li:last-child{border:0}
-.capas small{display:block;font-size:14px;color:var(--oro);margin-bottom:5px}
-.capas h3{font-size:32px;font-weight:500}
-.capas p{margin-top:9px;max-width:46ch}
-.orden{padding-top:22px;border-top:1px solid var(--oro);max-width:54ch}
+/* lo que se dice frente al espejo */
+.says li{font:500 italic clamp(33px,8.9vw,68px)/1.14 var(--serif);text-wrap:balance}
+.says li.turn{font-style:normal}
+#espejo h2{font:500 17px/1.4 Montserrat,sans-serif;letter-spacing:0;color:var(--oro)}
+#espejo h2 em{font-style:normal}
+.mueve #espejo{height:240svh}
+.mueve #espejo .fijo{display:grid;align-content:center;padding-bottom:84px}
+.mueve #espejo .says{margin-top:26px;min-height:5.2em}
+.html-lista .says li{padding:20px 0;border-top:1px solid #ffffff24}
+.pasa{display:none}
+.mueve .pasa{display:flex;gap:7px;margin-top:22px}
+.pasa i{width:30px;height:2px;background:#ffffff2b;overflow:hidden}
+.pasa i::after{content:"";display:block;height:100%;background:var(--oro);transform:scaleX(0);transform-origin:0 0;transition:transform .45s}
+.pasa i.on::after{transform:none}
+
+/* protocolo: arrancan sueltas y se acomodan */
+.pila{display:none}
+.mueve .pila{display:block;position:relative;height:min(38svh,300px);--l:min(20svh,150px)}
+@media(max-height:620px){.mueve .pila{height:33svh;--l:17svh}.mueve .capas p:not(.preg){font-size:15.5px;line-height:1.5;margin-top:10px}}
+.pl{position:absolute;left:50%;top:50%;width:var(--l);height:var(--l);margin:calc(var(--l)/-2);display:grid;place-items:center;border:1px solid #e6c78c9c;background:linear-gradient(135deg,#8a2a4fb8,#4a1028c7);will-change:transform}
+.pl::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#f6e3ba,#d9b26c 55%,#c0934b);opacity:0;transition:opacity .5s}
+.pl.on::before{opacity:1}
+.pl b{position:absolute;right:9%;bottom:9%;width:1em;text-align:center;font:600 calc(var(--l)*.27)/1 var(--serif);color:var(--oro);transform:rotate(-45deg) scaleY(1.35);transition:color .5s}
+.pl.on b{color:var(--deep)}
+.capas .cuadro h3{font-size:clamp(38px,10vw,64px);font-weight:500;line-height:1}
+.capas small{display:block;font-size:14px;color:var(--oro);margin-bottom:8px}
+.capas p{margin-top:14px;max-width:44ch;text-wrap:pretty}
+.capas .preg{font:500 italic clamp(23px,6vw,31px)/1.2 var(--serif);color:var(--oro);max-width:24ch;text-wrap:balance}
+.mueve #protocolo{height:340svh}
+.mueve #protocolo .wrap{height:100%;display:grid;grid-template-rows:auto 1fr;gap:4px;padding-bottom:84px}
+.mueve .capas{align-content:start}
+.html-lista .capas li{padding:26px 0;border-top:1px solid #ffffff24}
 
 /* primera consulta */
 .pasos{display:grid;gap:30px;margin-top:34px;counter-reset:s}
@@ -107,35 +145,51 @@ section{padding:78px 0}
 .pasos li::before{content:counter(s);font:500 44px/.85 var(--serif);color:var(--bordo)}
 .pasos p{margin-top:6px;color:var(--ink2);max-width:46ch}
 .sala{margin-top:40px}
-.sala img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 46%}
+.foto{overflow:clip}
+.foto img{width:100%;object-fit:cover;scale:calc(1.16 - .16*var(--v,1));will-change:scale}
+.sala img{aspect-ratio:4/5;object-position:50% 60%}
 .sala figcaption{font-size:14.5px;color:var(--ink2);margin-top:10px}
 
 /* para quién */
 #para_vos{background:var(--rosa)}
+#para_vos .fit li{border-color:#dcc7c5}
 .fit{display:grid;gap:38px;margin-top:34px}
-.fit li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:13px 0;border-top:1px solid #dcc8c5;line-height:1.5}
+.fit li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--line);line-height:1.5}
 .fit h3{margin-bottom:14px}
 .fit svg{width:20px;height:20px;margin-top:2px;color:var(--wa)}
 .fit div+div svg{color:var(--no)}
 
-/* reseñas */
-.res{display:grid;gap:36px;margin-top:34px}
-.res blockquote{font:500 24px/1.34 var(--serif);text-wrap:pretty}
-.res figcaption{font-size:14.5px;color:var(--ink2);margin-top:12px}
+/* reseñas: una por pantalla, se deslizan */
+.res{display:flex;gap:0;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.res::-webkit-scrollbar{display:none}
+.res figure{flex:0 0 100%;scroll-snap-align:start;padding-right:22px}
+.res blockquote{font:500 clamp(27px,7vw,46px)/1.22 var(--serif);max-width:26ch;text-wrap:pretty}
+.res figcaption{font-size:15px;color:var(--ink2);margin-top:20px}
 .res b{color:var(--ink);font-weight:600}
+.flechas{display:flex;gap:10px;margin-top:26px}
+.flechas button{width:50px;height:50px;border:1px solid var(--bordo);background:none;color:var(--bordo);border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.flechas button:disabled{opacity:.3;cursor:default}
+@media(hover:hover){.flechas button:not(:disabled):hover{background:var(--bordo);color:#fff}}
 
 /* la doctora */
-.doc .wrap{display:grid;gap:30px}
-.doc img{width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 0 0 1px var(--oro)}
+.doc{padding-top:0;background:var(--deep)}
+.doc .foto{margin-inline:-22px;position:relative}
+.doc .foto img{aspect-ratio:4/5}
+.doc .foto::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--deep))}
+.doc .txt{position:relative;margin-top:-74px}
 .doc p+p{margin-top:14px}
-.doc h2+p{margin-top:20px}
-.doc .data{margin-top:22px;padding-top:18px;border-top:1px solid #ffffff2e;display:grid;gap:9px;justify-items:start;font-size:15px;color:#fff}
+.doc h2+p{margin-top:22px}
+.doc .data{margin-top:24px;padding-top:18px;border-top:1px solid #ffffff2e;display:grid;gap:9px;justify-items:start;font-size:15px;color:#fff}
 
 /* cuestionario */
-.eval{background:var(--rosa)}
+.eval .lead{color:var(--claro)}
 .eval .wrap{max-width:680px}
-.quiz{background:#fff;border-top:3px solid var(--bordo);padding:18px 18px 24px;margin-top:28px;box-shadow:0 22px 50px -30px #3f0c2080;scroll-margin-top:calc(var(--hdr) + 10px)}
+.junto{margin-top:36px}
+.junto blockquote{font:500 italic 24px/1.25 var(--serif);text-wrap:balance}
+.junto figcaption{font-size:14.5px;color:var(--claro);margin-top:10px}
+.quiz{background:#fff;color:var(--ink);padding:18px 18px 24px;margin-top:34px;outline:1px solid #e6c78c8c;outline-offset:8px;scroll-margin-top:calc(var(--hdr) + 10px)}
 .quiz p{color:var(--ink2)}
+.quiz em{color:var(--bordo)}
 .qhead{display:flex;justify-content:space-between;align-items:center;min-height:36px;font-size:14px;color:var(--ink2)}
 .qhead button,.link{border:0;background:none;color:var(--bordo);font-weight:500;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .prog{height:3px;background:var(--line);margin:4px 0 20px}
@@ -148,11 +202,25 @@ section{padding:78px 0}
 .opt[aria-pressed=true]{border-color:var(--bordo);background:var(--rosa)}
 .opt[aria-pressed=true]::before{border:6px solid var(--bordo)}
 @media(hover:hover){.opt:hover{border-color:var(--bordo)}}
-.val{background:var(--rosa);padding:15px 17px;margin-bottom:20px;font-size:15px}
-.val dl{margin:0;display:grid;gap:10px}
-.val dl div+div{border-top:1px solid #dcc8c5;padding-top:10px}
-.val dt{color:var(--ink2);font-size:14px}
-.val dd{margin:0;font-weight:600}
+.dev{margin:18px 0;display:grid;gap:5px}
+.dev li{display:flex;justify-content:space-between;gap:10px;padding:11px 15px;background:#f4eeec;color:var(--ink2);font:600 21px/1.2 var(--serif)}
+.dev li.on{background:linear-gradient(120deg,#f6e3ba,#d9b26c);color:var(--deep)}
+.dev small{font:500 13.5px/1.6 Montserrat,sans-serif}
+.qr{display:none}
+@media(min-width:900px){.qr{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}}
+.qr svg,.qr .falta{width:230px;height:230px}
+.qr .falta{display:grid;place-items:center;text-align:center;padding:20px;border:1.5px dashed var(--line);font-size:14px;color:var(--ink2)}
+.qr b{display:block;margin-top:4px;color:var(--ink)}
+.val{background:linear-gradient(150deg,var(--bordo),var(--deep));color:#fff;padding:20px 20px 18px;margin-bottom:22px}
+.quiz .val p{font:500 25px/1.15 var(--serif);color:#fff}
+.val ul{margin:12px 0 16px;display:grid;gap:7px;font-size:15px;line-height:1.45;color:var(--claro)}
+.val li{display:grid;grid-template-columns:18px 1fr;gap:9px}
+.val svg{width:16px;height:16px;margin-top:3px;color:var(--oro)}
+.val dl{margin:0;display:grid}
+.val dl div{border-top:1px solid #e6c78c59;padding:11px 0}
+.val dl div:last-child{padding-bottom:0}
+.val dt{color:var(--claro);font-size:14px}
+.val dd{margin:2px 0 0;font-weight:500}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 label{display:block;font-size:14.5px;font-weight:500;margin-bottom:5px}
 input{width:100%;height:52px;font:inherit;padding:0 13px;border:1.5px solid #a08a90;border-radius:2px;background:#fff;color:var(--ink)}
@@ -184,88 +252,99 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
 .sticky .cta{width:100%}
 
 @media(max-width:380px){.top small{display:none}}
+@media(max-width:340px),(max-height:600px) and (max-width:899px){.vgo i{display:none}.vgo span{font-size:13.5px;padding:9px 13px}}
 @media(min-width:760px){
-  #consulta .wrap{display:grid;grid-template-columns:1fr minmax(0,400px);column-gap:72px;grid-template-rows:auto 1fr}
-  #consulta .pasos{align-self:start;gap:38px}
+  #consulta .wrap{display:grid;grid-template-columns:1fr minmax(0,420px);column-gap:80px;grid-template-rows:auto 1fr}
+  #consulta .pasos{align-self:start;gap:42px}
   #consulta .sala{grid-column:2;grid-row:1/span 2;margin:0}
-  .fit{grid-template-columns:1fr 1fr;gap:56px}
-  .res{grid-template-columns:1.25fr 1fr 1fr;gap:44px}
-  .doc .wrap{grid-template-columns:minmax(0,380px) 1fr;gap:64px;align-items:center}
+  .fit{grid-template-columns:1fr 1fr;gap:64px}
+  .doc{padding:0}
+  .doc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;width:100%;padding-left:0;padding-right:max(22px,calc((100vw - 1100px)/2))}
+  .doc .foto{margin:0;height:min(88vh,820px)}
+  .doc .foto img{height:100%;aspect-ratio:auto;object-position:50% 20%}
+  .doc .foto::after{inset:0 0 0 60%;background:linear-gradient(90deg,transparent,var(--deep))}
+  .doc .txt{margin:60px 0}
   .quiz{padding:26px 34px 34px}
-  .sala img{aspect-ratio:4/5;object-position:50% 60%}
 }
 @media(min-width:900px){
-  section{padding:112px 0}
-  .hero{padding:52px 0 84px}
-  .hero .wrap{grid-template-columns:minmax(0,1fr) auto;column-gap:80px;row-gap:22px;align-content:center;grid-template-rows:1fr auto auto auto auto auto 1fr}
+  section{padding:124px 0}
+  .hero{padding:44px 0 76px}
+  .hero .wrap{text-align:left;justify-items:start;grid-template-columns:minmax(0,1fr) auto;column-gap:80px;row-gap:24px;grid-template-rows:1fr auto auto auto auto auto auto 1fr}
   .hero .wrap>*{grid-column:1}
-  .hero .pre{grid-row:2}.hero h1{grid-row:3}.hero .sub{grid-row:4;font-size:18px}.hero .cta{grid-row:5;width:auto}.hero .fine{grid-row:6}
-  .hero .vid{grid-column:2;grid-row:1/-1;height:min(74vh,620px);margin:0 9px}
+  .hero h1{font-size:clamp(56px,6.1vw,82px)}
+  .hero .pre{grid-row:2}.hero h1{grid-row:3}.hero .sub{grid-row:4;font-size:18px}.hero .cta{grid-row:5;width:auto}.hero .fine{grid-row:6}.hero .confia{grid-row:7;justify-content:start;font-size:15px}
+  .hero .vid{grid-column:2;grid-row:1/-1;height:min(76vh,640px);margin:0 9px}
   .vsnd{display:grid}
-  #espejo .wrap{display:grid;grid-template-columns:.8fr 1fr;column-gap:72px}
-  #espejo .says{margin-top:0;grid-row:1/span 2;grid-column:2}
-  #espejo .turn{align-self:end}
-  #protocolo .cols{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:30px}
-  #protocolo .fig{position:sticky;top:calc(var(--hdr) + 60px);align-self:start;margin:0;padding:0;background:none;border:0}
-  #protocolo .fig svg{height:420px}
-  .capas li{padding:44px 0}
-  .capas h3{font-size:40px}
+  .mueve #espejo .fijo,.mueve #protocolo .wrap{padding-bottom:0}
+  .mueve #protocolo .wrap{grid-template:1fr/1.05fr 1fr;align-items:center;gap:60px}
+  .mueve .pila{height:min(70vh,560px);--l:min(32vh,250px)}
+  .mueve .capas{align-content:center}
   .sticky{display:none}
+  .eval .wrap{max-width:1100px;display:grid;grid-template-columns:1fr minmax(0,560px);grid-template-rows:auto 1fr;column-gap:80px}
+  .eval .quiz{grid-column:2;grid-row:1/span 2;margin:8px;align-self:start}
+  .eval .junto{align-self:start}
   footer{padding-bottom:48px}
 }
+/* entradas al llegar a cada parte */
+.mueve [data-r]{opacity:0;translate:0 26px;transition:opacity .8s,translate 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k,0)*90ms)}
+.mueve [data-r].in{opacity:1;translate:none}
+.mueve .hero .linea{display:block;overflow:clip;padding-bottom:.12em;margin-bottom:-.12em}
+.mueve .hero .linea>span{display:block;animation:sube 1s cubic-bezier(.2,.75,.2,1) both}
+.mueve .hero .linea+.linea>span{animation-delay:.14s}
+@keyframes sube{from{transform:translateY(105%)}}
+.mueve .vid{animation:telon 1.1s .1s cubic-bezier(.7,0,.2,1) backwards}
+@keyframes telon{from{clip-path:inset(48% -9px 48% -9px)}to{clip-path:inset(-9px)}}
 .js .quiz .qbody{animation:in .28s ease-out}
 @keyframes in{from{opacity:0;transform:translateX(12px)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="draftbar" role="note">Borrador: lo marcado con línea punteada falta confirmarlo con la Dra. Cassella.</div>
+<div class="draftbar" role="note">Borrador: falta confirmar lo punteado con la Dra.</div>
 <header class="top" id="top"><div class="wrap"><a href="#inicio"><img src="media/logo.png" alt="" width="200" height="159">Dra. Marina Cassella</a><small>Las Cañitas</small></div></header>
 
 <main>
-<section class="hero dark" id="inicio"><div class="wrap">
+<section class="hero dark seda" id="inicio"><canvas aria-hidden="true"></canvas><div class="wrap">
   <p class="pre" id="hPre"></p>
   <h1 id="hTitle"></h1>
   <div class="vid" id="vid"></div>
-  <a class="cta" id="ctaTop" href="#calificar">Ver si es para mí</a>
-  <p class="sub">Con el Protocolo CASS evalúo tu rostro capa por capa y armo un solo plan. Para que te veas como vos, más descansada.</p>
-  <p class="fine">Son cinco preguntas y coordinás por WhatsApp.</p>
+  <a class="cta" id="ctaTop" href="#calificar">Solicitar mi evaluación</a>
+  <p class="confia" id="confia"></p>
+  <p class="sub">Evalúo tu rostro capa por capa y armo un solo plan, el tuyo. Para que te veas como vos, más descansada.</p>
+  <p class="fine">Cinco preguntas para saber si es para vos.</p>
 </div></section>
 
-<section id="espejo"><div class="wrap">
-  <h2>¿Alguna vez <em>te lo dijiste?</em></h2>
-  <ul class="says">
-    <li>“No me veo mal, pero siento que es momento de empezar a hacer algo.”</li>
-    <li>“Siento que perdí firmeza y luminosidad en la piel.”</li>
-    <li>“Me gustaría verme más fresca, pero que nadie note que me hice algo.”</li>
-    <li>“Ya me hice tratamientos y no vi resultados.”</li>
+<section class="noche escena" id="espejo"><div class="fijo"><div class="wrap">
+  <h2>Lo que te decís frente al espejo</h2>
+  <ul class="says cuadros">
+    <li class="cuadro">“Me gustaría verme más fresca, pero que nadie note que me hice algo.”</li>
+    <li class="cuadro">“Ya me hice tratamientos y no vi resultados.”</li>
+    <li class="cuadro turn">Una arruga por acá, un poco de relleno por allá, las manchas aparte. <em>Y nada que lo unifique.</em></li>
   </ul>
-  <div class="turn"><p>Una arruga por acá, un poco de relleno por allá, las manchas aparte. <em>Y nada que lo unifique.</em></p></div>
-</div></section>
+  <div class="pasa" aria-hidden="true"><i></i><i></i><i></i></div>
+</div></div></section>
 
-<section class="dark" id="protocolo"><div class="wrap">
-  <h2>Cuatro capas, <em>un solo criterio</em></h2>
-  <p class="lead">El Protocolo CASS es el método con el que ordeno tu evaluación y tu tratamiento. No vendo procedimientos aislados: planifico una secuencia que se sostiene en el tiempo.</p>
-  <div class="cols">
-  <figure class="fig" aria-hidden="true"><svg viewBox="0 0 300 210" id="capas"></svg></figure>
-  <ol class="capas" id="capasTxt">
-    <li><small>Capa profunda</small><h3>Colágeno</h3><p>La base. Estimular y dar soporte a la estructura, para que el resto del tratamiento tenga sentido.</p></li>
-    <li><small>Capa de proporción</small><h3>Armonía</h3><p>Volumen preciso, solo donde hace falta. Equilibrio entre los rasgos, sin cambiar tu identidad.</p></li>
-    <li><small>Capa superficial</small><h3>Superficie</h3><p>Calidad de piel, luminosidad e hidratación. Lo que se percibe de cerca y a la luz del día.</p></li>
-    <li><small>Capa de movimiento</small><h3>Silencio</h3><p>Suavizar la expresión sin congelarla. Que el gesto siga siendo tuyo, más sereno.</p></li>
+<section class="noche escena" id="protocolo"><div class="fijo"><div class="wrap">
+  <div class="pila" id="pila" aria-hidden="true"><div class="pl"><b>C</b></div><div class="pl"><b>A</b></div><div class="pl"><b>S</b></div><div class="pl"><b>S</b></div></div>
+  <ol class="capas cuadros">
+    <li class="cuadro"><h2>Cuatro capas, <em>un solo criterio</em></h2><p>El rostro no se transforma en una sola sesión. Se acompaña, se ordena y se sostiene en el tiempo. Por eso cada capa empieza con una pregunta.</p></li>
+    <li class="cuadro"><small>Capa profunda</small><h3>Colágeno</h3><p class="preg">¿Tu rostro tiene el soporte para sostener lo que viene después?</p><p>Es la base sobre la que se construye todo lo demás.</p></li>
+    <li class="cuadro"><small>Capa de equilibrio</small><h3>Armonía</h3><p class="preg">¿Hay una pérdida de volumen que altera la proporción?</p><p>Trabajo solo lo necesario, de a poco, para preservar tu identidad.</p></li>
+    <li class="cuadro"><small>Capa de la piel</small><h3>Superficie</h3><p class="preg">¿Qué se percibe de cerca y a la luz del día?</p><p>Textura, luminosidad e hidratación.</p></li>
+    <li class="cuadro"><small>Capa del movimiento</small><h3>Silencio</h3><p class="preg">¿Qué dicen tus gestos?</p><p>Los suavizo sin inmovilizarlos. Acompaña todo el programa y la reviso en cada visita.</p></li>
+    <li class="cuadro"><h2>No todas necesitan <em>las cuatro</em></h2><p>Tu plan lleva solo las capas que indique tu evaluación. El criterio está en cada decisión, no en la cantidad de procedimientos.</p></li>
   </ol>
-  </div>
-  <p class="orden">No hay un orden fijo ni un plan igual para todas. Según tu diagnóstico, el protocolo se acomoda a vos.</p>
-</div></section>
+</div></div></section>
 
 <section id="consulta"><div class="wrap">
-  <h2>Tu primera consulta, <em>sin apuro</em></h2>
+  <h2>Un programa, <em>no una sesión</em></h2>
   <ol class="pasos">
-    <li><div><h3>Me contás</h3><p>Respondés las preguntas de esta página y coordinamos un horario por WhatsApp.</p></div></li>
-    <li><div><h3>Te evalúo</h3><p>Una hora en el consultorio para entender tu rostro, qué te hiciste antes y qué buscás.</p></div></li>
-    <li><div><h3>Te explico el plan</h3><p>Qué te recomiendo, en qué orden, qué alternativas hay y lo que no conviene hacer. Decidís sin presión.</p></div></li>
+    <li><div><h3>Evaluación</h3><p>Una hora, en persona y conmigo. Reviso las cuatro capas y no te propongo ningún tratamiento antes.</p></div></li>
+    <li><div><h3>Tu plan por escrito</h3><p>Las fases, el orden y el motivo de cada decisión. Lo leés tranquila y decidís sin presión.</p></div></li>
+    <li><div><h3>Una etapa por vez</h3><p>Un procedimiento principal por visita, para cuidar tu seguridad. Antes de cada etapa reviso cómo respondiste a la anterior.</p></div></li>
+    <li><div><h3>Seguimiento conmigo</h3><p><span class="tbd">Un mensaje mío a las 24 horas de cada tratamiento y un canal directo para consultarme.</span> Después, las visitas de mantenimiento que indique tu plan.</p></div></li>
   </ol>
-  <figure class="sala"><img src="media/sala.jpg" alt="Consultorio con escritorio de madera, camilla y ventanal" width="571" height="1000" loading="lazy"><figcaption>El consultorio, en Migueletes 1188, 7.º A, Las Cañitas.</figcaption></figure>
+  <figure class="sala"><div class="foto"><img src="media/sala.jpg" alt="Consultorio con escritorio de madera, camilla y ventanal" width="571" height="1000" loading="lazy"></div><figcaption>El consultorio, en Migueletes 1188, 7.º A, Las Cañitas. Trato reservado y turnos respetados.</figcaption></figure>
 </div></section>
 
 <section id="para_vos"><div class="wrap">
@@ -277,19 +356,9 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
   </div>
 </div></section>
 
-<section id="resenas"><div class="wrap">
-  <h2>Lo que dicen <em>mis pacientes</em></h2>
-  <p class="lead">Reseñas publicadas en Google.</p>
-  <div class="res">
-    <figure><blockquote>“Marina es una profesional excelente y, sobre todo, muy honesta. Escucha, evalúa y explica todo de una manera súper clara. […] Hace años que me atiendo con ella y realmente no la cambio por nadie.”</blockquote><figcaption><b>Romina G.</b></figcaption></figure>
-    <figure><blockquote>“Se acuerda el tratamiento escuchando lo que convendría realizar y el deseo del paciente. Nada que modifique exageradamente, el rostro de la persona. Muy confiable.”</blockquote><figcaption><b>Diana L.</b></figcaption></figure>
-    <figure><blockquote>“[…] con atención personalizada, escuchando al otro para ofrecer los tratamientos adecuados.”</blockquote><figcaption><b>Haydee P.</b></figcaption></figure>
-  </div>
-</div></section>
-
 <section class="doc dark" id="dra"><div class="wrap">
-  <img src="media/retrato.jpg" alt="Dra. Marina Cassella" width="880" height="1100" loading="lazy">
-  <div>
+  <div class="foto"><img src="media/retrato.jpg" alt="Dra. Marina Cassella" width="1122" height="1402" loading="lazy"></div>
+  <div class="txt">
     <h2>No cambio caras. <em>Trabajo la identidad.</em></h2>
     <p>Soy la Dra. Marina Cassella. Me especializo en mujeres exigentes, que perciben cambios que ya no las representan.</p>
     <p>Antes de tratar algo, entiendo por qué está ahí. Muchas veces la mejor decisión es la más sutil. Prefiero explicarte por qué algo sí o no antes que ofrecerte una lista de procedimientos.</p>
@@ -297,27 +366,39 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
   </div>
 </div></section>
 
-<section class="eval" id="evaluacion"><div class="wrap">
-  <h2>¿Empezamos por <em>una evaluación?</em></h2>
-  <p class="lead">Contame qué buscás. Si el protocolo es para vos, coordinamos por WhatsApp.</p>
+<section id="resenas"><div class="wrap">
+  <h2>Lo que dicen <em>mis pacientes</em></h2>
+  <p class="lead">Reseñas publicadas en Google.</p>
+  <div class="res" id="res" tabindex="0" role="group" aria-label="Reseñas de Google">
+    <figure><blockquote>“Marina es una profesional excelente y, sobre todo, muy honesta. Escucha, evalúa y explica todo de una manera súper clara. […] Hace años que me atiendo con ella y realmente no la cambio por nadie.”</blockquote><figcaption><b>Romina G.</b></figcaption></figure>
+    <figure><blockquote>“Se acuerda el tratamiento escuchando lo que convendría realizar y el deseo del paciente. Nada que modifique exageradamente, el rostro de la persona. Muy confiable.”</blockquote><figcaption><b>Diana L.</b></figcaption></figure>
+  </div>
+  <div class="flechas"><button type="button" id="resA" aria-label="Reseña anterior"><svg class="svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" id="resB" aria-label="Reseña siguiente"><svg class="svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+</div></section>
+
+<section class="eval dark seda" id="evaluacion"><canvas aria-hidden="true"></canvas><div class="wrap">
+  <div class="et"><h2>Tu evaluación <em>empieza acá</em></h2>
+  <p class="lead">Contame qué buscás. Si el protocolo es para vos, coordinamos por WhatsApp.</p></div>
   <div class="quiz" id="calificar" aria-live="polite" data-clarity-mask="true"></div>
+  <figure class="junto"><blockquote>“[…] con atención personalizada, escuchando al otro para ofrecer los tratamientos adecuados.”</blockquote><figcaption>Haydee P., reseña en Google</figcaption></figure>
 </div></section>
 
 <section id="dudas"><div class="wrap">
   <h2>Antes de <em>decidir</em></h2>
   <div class="qa" id="qa"></div>
-  <p class="end"><a class="cta" id="ctaEnd" href="#calificar">Ver si es para mí</a></p>
+  <p class="end"><a class="cta" id="ctaEnd" href="#calificar">Solicitar mi evaluación</a></p>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <p><b>Dra. Marina Cassella</b><br>Medicina estética</p>
+  <p><b>Dra. Marina Cassella</b><br><span class="tbd">Médica, medicina estética</span></p>
+  <p id="mat"></p>
   <p>Migueletes 1188, 7.º A, Las Cañitas, CABA</p>
   <p><a class="tbd" href="#politica-de-privacidad">Política de privacidad</a></p>
   <p>Los resultados varían según cada paciente. Toda indicación se define en consulta presencial.</p>
   <p>Propuesta de RTN Digital Hub</p>
 </div></footer>
-<div class="sticky" id="sticky" aria-hidden="true"><a class="cta" href="#calificar" tabindex="-1">Ver si es para mí</a></div>
+<div class="sticky" id="sticky" aria-hidden="true"><a class="cta" href="#calificar" tabindex="-1">Solicitar mi evaluación</a></div>
 
 <script>
 {
@@ -332,17 +413,19 @@ const CFG={
   clarity:'',
   /* LO CONFIRMA MARINA. Lo que quede vacío no se publica: en borrador aparece como dato que falta */
   valor:{consulta:'$50.000. Se reintegran si hacés el tratamiento',protocolo:'',pago:'3 cuotas sin interés, miércoles y viernes'}, // los pasó por WhatsApp; falta su OK para mostrarlos. protocolo: 'desde $…'
+  google:{nota:'4,9',resenas:26},            // su ficha de Google, vista el 28/12/2026. Actualizar antes de publicar
   dra:{matricula:'',anios:''},               // matricula:'M.N. …' · anios:'Más de 25 años de experiencia' (figura en su web, a confirmar)
   video:{src:'media/dra.mp4',poster:'media/dra.jpg'}, // reel «Tratamientos sueltos», gancho A, editado el 17/12
   ig:'https://www.instagram.com/dra.marinacassella/'
 };
-/* Variantes por anuncio, con códigos NEUTROS (Meta lee la URL: nada de tratamientos ni zonas del cuerpo).
+/* Los títulos no van en imperativo ni con superlativos (Ley 17.132, maqueta de RTN).
+   Variantes por anuncio, con códigos NEUTROS (Meta lee la URL: nada de tratamientos ni zonas del cuerpo).
    ?v=a cara cansada · ?v=b miedo a que se note · ?v=c no quiere cambiar sus rasgos · sin parámetro = general */
 const VAR={
-  general:{pre:'Protocolo CASS · Medicina estética',h:'Dejá de sumar *tratamientos sueltos*'},
-  a:{pre:'Protocolo CASS · Medicina estética',h:'La cara cansada no es edad, *es estructura*'},
-  b:{pre:'Protocolo CASS · Medicina estética',h:'La mejor estética *no se nota.* Se percibe'},
-  c:{pre:'Protocolo CASS · Medicina estética',h:'Verte mejor *sin dejar de ser vos*'}
+  general:{pre:'Protocolo CASS · Medicina estética',h:'Un plan para tu rostro,|*no otro tratamiento*'},
+  a:{pre:'Protocolo CASS · Medicina estética',h:'La cara cansada no es edad,|*es estructura*'},
+  b:{pre:'Protocolo CASS · Medicina estética',h:'La mejor estética|*no se nota.* Se percibe'},
+  c:{pre:'Protocolo CASS · Medicina estética',h:'Verte mejor|*sin dejar de ser vos*'}
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -351,8 +434,13 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(CFG.draft)document.body.classList.add('draft');
 const qs=new URLSearchParams(location.search);
 const vkey=Object.hasOwn(VAR,qs.get('v')||'')?qs.get('v'):'general',V=VAR[vkey];
-$('#hPre').textContent=V.pre;$('#hTitle').innerHTML=mark(V.h);
-$('#data').innerHTML=[[CFG.dra.matricula,'Matrícula: a confirmar'],[CFG.dra.anios,'Años de experiencia: su web dice más de 25, a confirmar']].map(([v,falta])=>v?`<span>${esc(v)}</span>`:CFG.draft?`<span class="tbd">${falta}</span>`:'').join('')||'<span>Consultorio en Las Cañitas, CABA</span>';
+$('#hPre').textContent=V.pre;$('#hTitle').innerHTML=V.h.split('|').map(l=>`<span class="linea"><span>${mark(l)}</span></span>`).join(' ');
+document.body.classList.add(calm?'html-lista':'mueve');
+const DATOS=[[CFG.dra.matricula,'Matrícula: a confirmar'],[CFG.dra.anios,'Años de experiencia: su web dice más de 25, a confirmar']].map(([v,falta])=>v?`<span>${esc(v)}</span>`:CFG.draft?`<span class="tbd">${falta}</span>`:'');
+$('#data').innerHTML=DATOS.join('')||'<span>Consultorio en Las Cañitas, CABA</span>';
+/* franja de confianza y pie: la ley pide nombre, profesión, matrícula y domicilio */
+$('#confia').innerHTML=(CFG.google.nota?`<span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.200 4.900 1.400 7.100L12 17.900 5.800 21.400l1.400-7.100L2 9.400l7-.8z"/></svg>${CFG.google.nota} en Google, ${CFG.google.resenas} reseñas</span>`:'')+(CFG.dra.matricula?DATOS[0]:CFG.draft?'<span class="tbd">Matrícula</span>':'')+(CFG.dra.anios?DATOS[1]:CFG.draft?'<span class="tbd">Más de 25 años</span>':'');
+$('#mat').innerHTML=DATOS[0];
 
 /* ===== medición =====
    A Meta no va nada de salud: nombres neutros, sin parámetros, una vez por visita y sin los eventos automáticos del píxel */
@@ -391,13 +479,15 @@ try{clarity('set','variante',vkey);['utm_source','utm_campaign','utm_content'].f
 
 /* ===== video: arranca mudo (tiene subtítulos); en el celular se abre grande al tocarlo ===== */
 {const box=$('#vid'),v=document.createElement('video');
- Object.assign(v,{src:CFG.video.src,poster:CFG.video.poster,muted:true,autoplay:!calm,loop:true,playsInline:true,preload:'metadata'});v.setAttribute('playsinline','');v.setAttribute('muted','');
+ /* primero la portada; el video se baja cuando la página ya cargó */
+ const carga=()=>{if(!v.src)v.src=CFG.video.src};document.readyState==='complete'?carga():addEventListener('load',carga);
+ Object.assign(v,{poster:CFG.video.poster,muted:true,autoplay:!calm,loop:true,playsInline:true,preload:'metadata'});v.setAttribute('playsinline','');v.setAttribute('muted','');
  const ON='<svg class="svg" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',OFF='<svg class="svg" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>';
  const mk=(c,l,h)=>{const b=document.createElement('button');b.type='button';b.className=c;b.setAttribute('aria-label',l);b.innerHTML=h;return b};
- const go=mk('vgo','Ver el video de la Dra. Marina Cassella, con sonido','<i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></i><span>Ver con sonido</span>'),x=mk('vx','Cerrar el video','×'),snd=mk('vsnd','Activar el sonido',OFF),bar=document.createElement('i'),bk=document.createElement('div');
- bar.className='vbar';bk.className='vbk';document.body.append(bk);box.append(v,bar,go,snd,x);
+ const go=mk('vgo','Ver el video de la Dra. Marina Cassella, con sonido','<span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></i>Tocá para escuchar</span>'),x=mk('vx','Cerrar el video','×'),snd=mk('vsnd','Activar el sonido',OFF),bar=document.createElement('i'),bk=document.createElement('div');
+ bar.className='vbar';bk.className='vbk';box.closest('section').append(bk);box.append(v,bar,go,snd,x);
  const big=()=>matchMedia('(min-width:900px)').matches;let heard=false;
- const sound=on=>{if(on&&!heard){heard=true;v.currentTime=0;v.loop=false;dl('video_sonido')}v.muted=!on;if(on)v.play().catch(()=>{});snd.innerHTML=on?ON:OFF;snd.setAttribute('aria-label',on?'Silenciar':'Activar el sonido')};
+ const sound=on=>{carga();if(on&&!heard){heard=true;v.currentTime=0;v.loop=false;dl('video_sonido')}v.muted=!on;if(on)v.play().catch(()=>{});snd.innerHTML=on?ON:OFF;snd.setAttribute('aria-label',on?'Silenciar':'Activar el sonido')};
  const open=on=>{box.classList.toggle('open',on);bk.classList.toggle('on',on);sound(on);(on?x:go).focus({preventScroll:true})};
  go.onclick=()=>{if(big()){go.remove();sound(true);snd.focus({preventScroll:true})}else open(true)};
  x.onclick=bk.onclick=()=>open(false);snd.onclick=()=>{if(big())go.remove();sound(v.muted)};
@@ -406,11 +496,52 @@ try{clarity('set','variante',vkey);['utm_source','utm_campaign','utm_content'].f
  const sent=new Set();v.addEventListener('timeupdate',()=>{if(!v.duration)return;const p=v.currentTime/v.duration*100;bar.style.width=p+'%';for(const m of[25,50,75,95])if(heard&&p>=m&&!sent.has(m)){sent.add(m);dl('video_progress',{video_pct:m})}});
 }
 
-/* ===== las cuatro capas: de abajo hacia arriba, Colágeno, Armonía, Silencio y Superficie ===== */
-{const L=[['C',150],['A',108],['S',24],['S',66]]; // letra y altura, en el orden del texto
- $('#capas').innerHTML=[0,1,3,2].map(i=>`<g class="capa" data-i="${i}"><path d="M150 ${L[i][1]-20} 262 ${L[i][1]+14} 150 ${L[i][1]+48} 38 ${L[i][1]+14}z"/><text x="276" y="${L[i][1]+22}">${L[i][0]}</text></g>`).join('');
- const li=[...$('#capasTxt').children],set=i=>$$('.capa').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));set(0);
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(li.indexOf(e.target))}),{rootMargin:'-54% 0px -45% 0px'});li.forEach(x=>io.observe(x))}
+/* ===== movimiento: escenas atadas al scroll, seda, fotos y entradas ===== */
+if(!calm){
+ const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),suave=x=>x*x*(3-2*x);
+ /* de abajo hacia arriba: Colágeno, Armonía, Silencio, Superficie. x, y, giro de cuando están sueltas; piso en la pila */
+ const PL=[[-.95,.42,-58,0],[1,.3,40,1],[.62,-.78,-35,3],[-.72,-.62,65,2]],pl=[...$$('#pila .pl')],pila=$('#pila');
+ [0,1,3,2].forEach((i,z)=>pl[i].style.zIndex=z);
+ const cuadro=(sec,i)=>{const c=[...sec.querySelectorAll('.cuadro')];c.forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('antes',k<i)})};
+ const avance=sec=>{const b=sec.getBoundingClientRect();return lim(-b.top/(b.height-innerHeight))};
+ const esp=$('#espejo'),pro=$('#protocolo'),fotos=$$('.foto');let pend=false;
+ const paso=()=>{pend=false;
+  const e=Math.min(2,Math.floor(avance(esp)*3));if(esp.dataset.i!=e){esp.dataset.i=e;cuadro(esp,e);esp.querySelectorAll('.pasa i').forEach((x,k)=>x.classList.toggle('on',k<=e))}
+  const p=avance(pro),n=Math.min(5,Math.floor(p*6)),vista=lim(1-pro.getBoundingClientRect().top/innerHeight),j=suave(lim(vista*.35+p*5-.1)),L=pl[0].offsetWidth,ancho=Math.min(pila.offsetWidth/2-L*.55,L*1.5);
+  if(pro.dataset.i!=n){pro.dataset.i=n;cuadro(pro,n)}
+  pl.forEach((x,i)=>{const [a,b,g,piso]=PL[i],on=n===5||n===i+1,s=1-j;x.classList.toggle('on',on);
+   const y=b*L*.5*s+(1.5-piso)*L*.37*j-(on&&n<5?L*.05:0);
+   x.style.transform=`translate(${(a*ancho*s).toFixed(1)}px,${y.toFixed(1)}px) rotateX(${(58*j+18*s).toFixed(1)}deg) rotateZ(${(45*j+g*s).toFixed(1)}deg) scale(${(.78+.22*j).toFixed(2)})`});
+  fotos.forEach(f=>{const b=f.getBoundingClientRect();if(b.bottom>-50&&b.top<innerHeight+50)f.style.setProperty('--v',lim((innerHeight-b.top)/(innerHeight*.5+b.height)).toFixed(3))})};
+ const pedir=()=>{if(!pend){pend=true;requestAnimationFrame(paso)}};
+ addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);addEventListener('load',pedir);paso();
+ /* entradas */
+ $$('#para_vos h2,#para_vos .lead,.fit h3,.fit li,#consulta h2,.pasos li,.sala,.doc .txt>*,#resenas h2,#resenas .lead,.res,#evaluacion h2,#evaluacion .lead,.quiz,.junto,#dudas h2,.qa').forEach(e=>{e.dataset.r='';const m=[...e.parentElement.children].indexOf(e);if(e.tagName==='LI')e.style.setProperty('--k',m)});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ requestAnimationFrame(()=>$$('[data-r]').forEach(e=>io.observe(e)));
+}
+/* seda: pliegues de tela en bordó, con un filo dorado muy leve. A media resolución y solo mientras se ve */
+$$('.seda canvas').forEach(c=>{
+ const g=c.getContext('webgl',{antialias:false,alpha:false});if(!g){c.remove();return}
+ const sh=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);return o},P=g.createProgram();
+ g.attachShader(P,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+ g.attachShader(P,sh(g.FRAGMENT_SHADER,`precision highp float;uniform vec2 r;uniform float t;
+void main(){vec2 p=(gl_FragCoord.xy*2.-r)/max(r.x,r.y)*1.7;p*=mat2(.82,-.57,.57,.82);
+for(float i=1.;i<5.;i++){p.x+=.52/i*sin(i*1.7*p.y+t+i);p.y+=.42/i*cos(i*1.3*p.x+t*.8);}
+float v=.5+.5*sin(p.x*2.2+p.y*1.4),f=pow(v,2.2);
+vec3 c=mix(vec3(.135,.022,.062),vec3(.43,.095,.225),f)+vec3(.9,.72,.45)*pow(v,16.)*.10;
+gl_FragColor=vec4(c,1.);}`));
+ g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS)){c.remove();return}
+ g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+ const a=g.getAttribLocation(P,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+ const R=g.getUniformLocation(P,'r'),T=g.getUniformLocation(P,'t');let ve=false,id=0,ult=0;
+ const pinta=ms=>{const w=c.clientWidth>>1,h=c.clientHeight>>1;if(c.width!==w||c.height!==h){c.width=w;c.height=h;g.viewport(0,0,w,h)}g.uniform2f(R,w,h);g.uniform1f(T,4+ms*.00016);g.drawArrays(g.TRIANGLES,0,3)};
+ const gira=ms=>{if(!ve)return;if(ms-ult>32){ult=ms;pinta(ms)}id=requestAnimationFrame(gira)};
+ if(calm){pinta(0);addEventListener('resize',()=>pinta(0));return}
+ new IntersectionObserver(e=>{ve=e[0].isIntersecting;cancelAnimationFrame(id);if(ve)id=requestAnimationFrame(gira)}).observe(c)});
+/* reseñas */
+{const c=$('#res'),A=$('#resA'),B=$('#resB'),est=()=>{A.disabled=c.scrollLeft<8;B.disabled=c.scrollLeft>c.scrollWidth-c.clientWidth-8},ir=d=>c.scrollBy({left:d*c.clientWidth,behavior:calm?'auto':'smooth'});
+ A.onclick=()=>ir(-1);B.onclick=()=>ir(1);c.addEventListener('scroll',est,{passive:true});est()}
 
 /* ===== listas: salen de lo que respondió Marina sobre su paciente ideal (26/11) ===== */
 const SI='<svg class="svg" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',NO='<svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -420,7 +551,8 @@ const QA=[
   ['¿Se va a notar que me hice algo?','Busco que el resultado se vea en tu rostro y no en la intervención. Cuido tus rasgos y tu expresión, y en la consulta te explico qué se puede mejorar y cuáles son los límites.'],
   ['Ya me hice tratamientos y no vi resultados. ¿Por qué esto sería distinto?','Primero hay que entender qué te hiciste, con qué producto y qué esperabas. Por eso empiezo por la evaluación: recién ahí te digo si te conviene avanzar y con qué.'],
   ['¿Cuánto sale?',CFG.valor.consulta||CFG.valor.protocolo?'Los valores de referencia están en la última pregunta del cuestionario. El de tu plan depende de lo que necesites, y lo sabés en la consulta, antes de decidir.':'Depende de lo que necesites. Lo sabés en la consulta, antes de decidir.'],
-  ['¿Cuántas sesiones voy a necesitar?','Depende de tu diagnóstico. Suele ser un plan por etapas: en la consulta te digo cuántas, con qué intervalos y qué mantenimiento esperar.'],
+  ['¿Cuántas sesiones voy a necesitar?','Depende de tu evaluación, y no todas necesitan las cuatro capas. En tu plan escrito figuran las fases, el orden y el mantenimiento.'],
+  ['¿Es seguro?','Hago un procedimiento principal por visita, y hay combinaciones que no realizo el mismo día. Antes de cada tratamiento firmás un consentimiento que explica sus alcances, sus riesgos y sus alternativas.'],
   ['¿Duele? ¿Puedo hacer vida normal después?','Cambia según el tratamiento. Antes de empezar te cuento qué molestias podés sentir, qué usamos para que estés cómoda y qué cuidados hay que tener después, así te organizás.'],
   ['¿No soy muy joven para esto? ¿O ya es tarde?','No hay una edad para empezar. Depende de tu piel, de lo que necesitás y de lo que buscás.']
 ];
@@ -440,19 +572,53 @@ const Q=[
   no:{2:'Para armar tu plan necesito evaluarte en persona. Si más adelante podés venir a Las Cañitas, escribime por acá.'}},
  {k:'cuando',t:'¿Cuándo te gustaría empezar?',o:['Lo antes posible','En las próximas semanas','Solo estoy averiguando'],wa:['lo antes posible','en las próximas semanas'],
   no:{2:'Está bien tomarse el tiempo. En mi Instagram cuento cómo trabajo. Cuando quieras avanzar, volvé y coordinamos.'}},
- {k:'pago',valor:true,t:'¿Podés hacer esta inversión?',h:'El protocolo es un plan por etapas, de atención particular. El valor final depende de tu diagnóstico.',o:['Sí, puedo','Sí, en cuotas','Por ahora no'],wa:['puedo hacerla','puedo hacerla, en cuotas'],
+ {k:'pago',valor:true,t:'¿Querés avanzar con esta inversión?',h:'El protocolo es un plan por etapas, a tu medida. El valor final lo define tu diagnóstico, y lo sabés antes de decidir.',o:['Sí, quiero avanzar','Sí, en cuotas','Por ahora no'],wa:['puedo hacerla','puedo hacerla, en cuotas'],
   no:{2:'Prefiero que lo sepas antes de venir. Si más adelante querés avanzar, escribime por acá.'}}
 ];
-const st={i:0,a:{},fn:'',ln:'',exit:null,done:false,touched:false};
+/* devolución antes de la inversión: qué capas miraría primero según lo que contó. No es un diagnóstico.
+   Los textos los aprueba Marina (por eso van punteados). on = capas: 0 Colágeno, 1 Armonía, 2 Superficie, 3 Silencio */
+const DEV=[
+ {on:[0,1],t:'Cuando un rostro se ve cansado, primero reviso si tiene soporte y si cambió la proporción.'},
+ {on:[0],t:'Cuando se pierde firmeza, primero reviso el soporte: la base que sostiene todo lo demás.'},
+ {on:[2],t:'Miro tu piel de cerca y a la luz del día: textura, luminosidad e hidratación.'},
+ {on:[0,1,2,3],t:'Primero reviso qué te hiciste y qué pide hoy cada capa. Con eso te digo por dónde seguir.'}
+];
+const devol=()=>{const d=DEV[st.a.tema];return `<p class="qt" id="qt" tabindex="-1">Por lo que contás, empezaría por acá</p><ul class="dev">${['Colágeno','Armonía','Superficie','Silencio'].map((c,i)=>`<li${d.on.includes(i)?' class="on"':''}>${c}${d.on.length<4&&d.on.includes(i)?'<small>Lo primero que miro</small>':''}</li>`).join('')}</ul><p><span class="tbd">${d.t}</span></p><p class="qh">Es una orientación, no un diagnóstico. Qué te conviene lo defino en la consulta, después de verte.</p><button type="button" class="cta" id="qDev">Ver la última pregunta</button>`};
+const st={dev:false,i:0,a:{},fn:'',ln:'',exit:null,done:false,touched:false};
 /* prioridad: 1 = lo antes posible · 2 = en las próximas semanas. Las dos cuentan como conversión */
 const prio=()=>st.a.cuando===0?1:2;
 const says=k=>Q.find(x=>x.k===k).wa[st.a[k]];
 /* el CRM une el envío con el chat por «Hola, soy Nombre Apellido.»: ese comienzo no se cambia */
 const msg=()=>`Hola, soy ${st.fn} ${st.ln}. Quiero coordinar una evaluación por el Protocolo CASS (vengo de la web).\n\n• Me gustaría mejorar: ${says('tema')}\n• Busco: ${says('busca')}\n• Puedo ir a Las Cañitas: ${says('lugar')}\n• Quiero empezar: ${says('cuando')}\n• Inversión: ${says('pago')}`;
 const waUrl=()=>CFG.revision?'#':`https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg())}`;
+const tel=()=>CFG.wa.replace(/^549(11)(\d{4})(\d{4})$/,'+54 9 $1 $2-$3');
+/* QR (modo byte, corrección L, versiones 1 a 25): para seguir desde el celular quien está en la computadora */
+const qr=txt=>{
+ const d=[...new TextEncoder().encode(txt)],E=[7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26],B=[1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12];
+ const crudo=v=>{let n=(16*v+128)*v+64;if(v>1){const a=(v/7|0)+2;n-=(25*a-10)*a-55;if(v>6)n-=36}return n>>3};
+ let v=1;while(v<26&&crudo(v)-E[v-1]*B[v-1]<d.length+(v>9?3:2))v++;if(v>25)return '';
+ const cap=crudo(v)-E[v-1]*B[v-1],bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push(x>>i&1)};
+ put(4,4);put(d.length,v>9?16:8);d.forEach(x=>put(x,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+ const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(''),2));for(let p=236;cw.length<cap;p^=253)cw.push(p);
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>7)*285;z^=(y>>i&1)*x}return z},e=E[v-1],nb=B[v-1],g=Array(e).fill(0);g[e-1]=1;
+ for(let i=0,k=1;i<e;i++,k=mul(k,2))for(let j=0;j<e;j++){g[j]=mul(g[j],k);if(j+1<e)g[j]^=g[j+1]}
+ const cortos=nb-crudo(v)%nb,largo=(crudo(v)/nb|0)-e,bl=[];for(let i=0,k=0;i<nb;i++){const b=cw.slice(k,k+=largo+(i<cortos?0:1)),ec=Array(e).fill(0);b.forEach(x=>{const f=x^ec.shift();ec.push(0);g.forEach((c,j)=>ec[j]^=mul(c,f))});bl.push([b,ec])}
+ const out=[];for(let i=0;i<=largo;i++)bl.forEach(b=>i<b[0].length&&out.push(b[0][i]));for(let i=0;i<e;i++)bl.forEach(b=>out.push(b[1][i]));
+ const n=v*4+17,m=[...Array(n)].map(()=>Array(n)),set=(x,y,k)=>{if(x>=0&&y>=0&&x<n&&y<n)m[y][x]=k?1:0};
+ for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ [[3,3],[n-4,3],[3,n-4]].forEach(([x,y])=>{for(let a=-4;a<5;a++)for(let b=-4;b<5;b++){const q=Math.max(Math.abs(a),Math.abs(b));set(x+a,y+b,q!==2&&q!==4)}});
+ if(v>1){const a=(v/7|0)+2,paso=Math.ceil((v*4+4)/(a*2-2))*2,ps=[6];for(let p=n-7;ps.length<a;p-=paso)ps.splice(1,0,p);
+  ps.forEach((x,i)=>ps.forEach((y,j)=>{if(!i&&!j||!i&&j===a-1||i===a-1&&!j)return;for(let p=-2;p<3;p++)for(let q=-2;q<3;q++)set(x+p,y+q,Math.max(Math.abs(p),Math.abs(q))!==1)}))}
+ let r=8;for(let i=0;i<10;i++)r=r<<1^(r>>9)*1335;const fm=(8<<10|r)^21522,F=i=>fm>>i&1;
+ for(let i=0;i<6;i++)set(8,i,F(i));set(8,7,F(6));set(8,8,F(7));set(7,8,F(8));for(let i=9;i<15;i++)set(14-i,8,F(i));for(let i=0;i<8;i++)set(n-1-i,8,F(i));for(let i=8;i<15;i++)set(8,n-15+i,F(i));set(8,n-8,1);
+ if(v>6){let q=v;for(let i=0;i<12;i++)q=q<<1^(q>>11)*7973;const w=v<<12|q;for(let i=0;i<18;i++){const a=n-11+i%3,b=i/3|0;set(a,b,w>>i&1);set(b,a,w>>i&1)}}
+ let k=0;for(let c=n-1;c>0;c-=2){if(c===6)c=5;for(let q=0;q<n;q++)for(let j=0;j<2;j++){const x=c-j,y=(c+1&2)?q:n-1-q;if(m[y][x]===undefined){m[y][x]=(k<out.length*8?out[k>>3]>>7-(k&7)&1:0)^((x+y)%2===0?1:0);k++}}}
+ let p='';m.forEach((f,y)=>f.forEach((c,x)=>{if(c)p+=`M${x+4} ${y+4}h1v1h-1z`}));
+ return `<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="Código QR para abrir WhatsApp en el celular" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path d="${p}"/></svg>`};
 const WAI='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>';
-const valor=()=>{const c=CFG.valor,f=[['Evaluación de una hora',c.consulta,''],['Protocolo CASS',c.protocolo,'desde $… (falta el valor)'],['Facilidades de pago',c.pago,'']].filter(x=>x[1]||(CFG.draft&&x[2]));
-  return f.length?`<div class="val"><dl>${f.map(x=>`<div><dt>${x[0]}</dt><dd><span class="tbd">${esc(x[1]||x[2])}</span></dd></div>`).join('')}</dl></div>`:''};
+/* primero lo que recibe (sale de su web), después el número */
+const valor=()=>{const c=CFG.valor,f=[['Tu evaluación',c.consulta,''],['Tu plan CASS',c.protocolo,'desde $… (falta el valor)'],['Facilidades',c.pago,'']].filter(x=>x[1]||(CFG.draft&&x[2]));
+  return f.length?`<div class="val"><p>Lo que incluye tu evaluación</p><ul>${['Una hora con la Dra. Cassella, en persona','Tus cuatro capas, revisadas una por una','Tu plan por escrito: fases, orden y mantenimiento'].map(t=>`<li>${SI}<span>${t}</span></li>`).join('')}</ul><dl>${f.map(x=>`<div><dt>${x[0]}</dt><dd><span class="tbd">${esc(x[1]||x[2])}</span></dd></div>`).join('')}</dl></div>`:''};
 const send=async()=>{
   const p=prio(),id='lead-'+uid();
   const ud={fn:await sha(normName(st.fn)),ln:await sha(normName(st.ln)),country:await sha('ar'),external_id:await sha(XID)};
@@ -475,11 +641,13 @@ const draw=()=>{
     <p class="qh" id="retry">${CFG.revision?'Versión de revisión: en la página publicada se abre WhatsApp con este mensaje.':'¿No se abrió WhatsApp? Tocá el botón.'}</p>
     <div class="bubble">${esc(msg())}</div>
     <a class="cta wa" id="qWa" href="${esc(waUrl())}" rel="noopener">${WAI}Enviar por WhatsApp</a>
-    <ol class="next"><li>Te respondemos por WhatsApp y coordinamos día y horario.</li><li>Venís a la evaluación, en Migueletes 1188, 7.º A.</li><li>Te explico tu plan y decidís sin presión.</li></ol>
+    <div class="qr">${CFG.revision?'<div class="falta">Acá va el código QR en la página publicada</div>':qr(waUrl())}<p>¿Preferís seguir en el celular? Escaneá el código con la cámara.${CFG.wa?`<b>${tel()}</b>`:''}</p></div>
+    <ol class="next"><li>Te respondemos por WhatsApp y coordinamos día y horario.</li><li>Venís a la evaluación, en Migueletes 1188, 7.º A.</li><li>Te llevás tu plan por escrito y decidís sin presión.</li></ol>
     <button type="button" class="link" id="qReset">Empezar de nuevo</button></div>`;
   else{
-    h=`<div class="qhead"><span>${q?`Pregunta ${n+1} de ${Q.length}`:'Último paso'}</span>${n?'<button type="button" id="qBack">Volver</button>':''}</div><div class="prog"><i style="width:${Math.round((n+1)/(Q.length+1)*100)}%"></i></div><div class="qbody">`;
-    if(q)h+=`${q.valor?valor():''}<p class="qt" id="qt" tabindex="-1">${q.t}</p>${q.h?`<p class="qh">${q.h}</p>`:''}<div class="opts" role="group" aria-labelledby="qt">${q.o.map((x,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${st.a[q.k]===i}"><span>${x}</span></button>`).join('')}</div>`;
+    h=`<div class="qhead"><span>${st.dev?'Tu orientación':q?`Pregunta ${n+1} de ${Q.length}`:'Último paso'}</span>${n?'<button type="button" id="qBack">Volver</button>':''}</div><div class="prog"><i style="width:${Math.round((n+1)/(Q.length+1)*100)}%"></i></div><div class="qbody">`;
+    if(st.dev)h+=devol();
+    else if(q)h+=`${q.valor?valor():''}<p class="qt" id="qt" tabindex="-1">${q.t}</p>${q.h?`<p class="qh">${q.h}</p>`:''}<div class="opts" role="group" aria-labelledby="qt">${q.o.map((x,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${st.a[q.k]===i}"><span>${x}</span></button>`).join('')}</div>`;
     else h+=`<p class="qt" id="qt" tabindex="-1">La evaluación es para vos. ¿Cómo te llamás?</p><p class="qh">Se abre WhatsApp con tus respuestas listas para enviar.</p>
       <form id="qForm" novalidate><div class="row2"><div><label for="fn">Nombre</label><input id="fn" autocomplete="given-name" autocapitalize="words" value="${esc(st.fn)}"></div><div><label for="ln">Apellido</label><input id="ln" autocomplete="family-name" autocapitalize="words" value="${esc(st.ln)}"></div></div>
       <div class="err" id="qErr" role="alert"></div><button class="cta wa" type="submit">${WAI}Enviar por WhatsApp</button>
@@ -492,10 +660,10 @@ const draw=()=>{
     if(!st.touched){st.touched=true;dl('quiz_start')}
     const i=+b.dataset.i;st.a[q.k]=i;box.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.disabled=true});
     dl('quiz_step',{paso:q.k});
-    setTimeout(()=>{if(q.no&&i in q.no){st.exit=q.no[i];dl('quiz_exit',{motivo:q.k})}else st.i++;draw()},calm?0:200)});
+    setTimeout(()=>{if(q.no&&i in q.no){st.exit=q.no[i];dl('quiz_exit',{motivo:q.k})}else{st.i++;st.dev=!!Q[st.i]?.valor;if(st.dev)dl('devolucion')}draw()},calm?0:200)});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on('#qBack',()=>{st.i--;draw()});on('#qUndo',()=>{st.exit=null;draw()});
-  on('#qReset',()=>{Object.assign(st,{i:0,a:{},done:false,exit:null});draw()});
+  on('#qBack',()=>{if(st.dev){st.dev=false;st.i--}else if(q?.valor)st.dev=true;else st.i--;draw()});on('#qDev',()=>{st.dev=false;draw()});on('#qUndo',()=>{st.exit=null;draw()});
+  on('#qReset',()=>{Object.assign(st,{i:0,a:{},done:false,exit:null,dev:false});draw()});
   on('#qWa',e=>{if(CFG.revision){e.preventDefault();$('#retry').textContent='Versión de revisión: acá se abriría WhatsApp. No se envía nada.'}else dl('contact_whatsapp',{prioridad:prio()})});
   const f=$('#qForm');if(!f)return;
   if(!formSeen){formSeen=true;dl('form_view')}
@@ -507,7 +675,8 @@ const draw=()=>{
     f.querySelector('[type=submit]').disabled=true;
     await send();st.done=true;draw();
     /* 300 ms: alcanza para que salgan el píxel y el CRM antes de abrir WhatsApp */
-    if(!CFG.revision)setTimeout(()=>{dl('contact_whatsapp',{prioridad:prio(),auto:true});location.href=waUrl()},300)};
+    if(!CFG.revision)setTimeout(()=>{dl('contact_whatsapp',{prioridad:prio(),auto:true});/* en computadora se abre aparte, así el QR queda a la vista */
+      if(!(matchMedia('(min-width:900px)').matches&&window.open(waUrl(),'_blank')))location.href=waUrl()},300)};
 };
 draw();
 
