@@ -285,14 +285,67 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
   .eval .junto{align-self:start}
   footer{padding-bottom:48px}
 }
+/* versión precio: la evaluación en la primera pantalla y el valor de entrada */
+.heroq{padding:18px 0 56px}
+.heroq:has(.vid.open){z-index:50}
+.heroq .et{display:grid;grid-template-columns:1fr auto;gap:12px 20px;align-items:center}
+.heroq .pre{font-size:14px;line-height:1.35;color:var(--oro);margin-bottom:6px}
+.heroq h1{font-size:clamp(29px,8.2vw,66px)}
+.heroq .vid:not(.open){margin:5px}
+.heroq .vid:not(.open) .vsnd{display:none}
+.heroq .vid:not(.open){width:96px;height:auto}
+.heroq .vid::before{inset:-5px}
+.heroq .vid:not(.open) .vgo{align-items:flex-end;padding:0 0 7px;font-size:13px}
+.heroq .vid:not(.open) .vgo span{padding:5px 10px}
+.heroq .vid:not(.open) .vgo i{display:none}
+.heroq .sub,.heroq .confia{grid-column:1/-1;justify-content:start;margin:0}
+.heroq .sub b{color:#fff}
+.heroq .quiz{margin-top:26px}
+.precios{margin:30px 0 0}
+.precios div{padding:22px 0;border-top:1px solid var(--line)}
+.precios dt{color:var(--ink2)}
+.precios dd{margin:4px 0 0}
+.precios dd b{display:block;font:500 clamp(34px,9vw,52px)/1.1 var(--serif);color:var(--bordo)}
+.precios dd p{margin-top:8px;max-width:46ch;color:var(--ink2)}
+@media(min-width:900px){
+  .heroq{padding:56px 0 84px}
+  .heroq .wrap{display:grid;grid-template-columns:1fr minmax(0,520px);gap:72px;align-items:center}
+  .heroq .et{gap:26px 34px}
+  .heroq h1{font-size:clamp(38px,3.600vw,50px)}
+  .heroq .vid:not(.open){width:160px}
+  .heroq .sub{font-size:18px}
+  .heroq .quiz{margin:8px}
+  .precios{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+}
+/* versión fija: al bajar, el video sigue chico en una esquina hasta el cuestionario */
+.v-fija .top,.v-fija .sticky{z-index:26}
+.v-fija .hero:has(.vid.pip:not(.open)){z-index:25}
+.hueco{display:none;margin:9px 0}
+.vid.pip+.hueco,.vid.open+.hueco{display:block}
+.vid.pip:not(.open){position:fixed;z-index:25;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));width:78px;height:auto;margin:0;box-shadow:0 10px 30px #1d050e99;animation:pip .4s cubic-bezier(.2,.7,.2,1) backwards;transition:opacity .25s,visibility .25s}
+@keyframes pip{from{opacity:0;transform:translateY(20px)}}
+.vid.pip:not(.open)::before{inset:-4px}
+.vid.pip:not(.open) .vgo{display:flex;align-items:flex-end;padding:0 0 7px;font-size:13px}
+.vid.pip:not(.open) .vgo span{padding:4px 9px;font-size:0;gap:0}
+.vid.pip:not(.open) .vgo span::after{content:"Escuchar";font-size:12px}
+.vid.pip:not(.open) .vgo i,.vid.pip:not(.open) .vsnd{display:none}
+.vid.pip.tapa:not(.open){opacity:0;visibility:hidden}
+.pipx{display:none}
+.vid.pip:not(.open) .pipx{display:grid;place-items:center;position:absolute;top:-14px;right:-12px;width:36px;height:36px;border:1px solid #e6c78c8c;border-radius:50%;background:var(--deep);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.vid.oida:not(.pip) .vgo{display:none}
+@media(min-width:900px){
+  .hero .vid.open{height:min(84dvh,164vw);margin:auto}
+  .hero .hueco{grid-column:2;grid-row:1/-1;margin:0 9px}
+  .hero .vid.pip:not(.open){width:150px;height:auto;right:28px;bottom:28px;margin:0}
+}
 /* entradas al llegar a cada parte */
 .mueve [data-r]{opacity:0;translate:0 26px;transition:opacity .8s,translate 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k,0)*90ms)}
 .mueve [data-r].in{opacity:1;translate:none}
-.mueve .hero .linea{display:block;overflow:clip;padding-bottom:.12em;margin-bottom:-.12em}
-.mueve .hero .linea>span{display:block;animation:sube 1s cubic-bezier(.2,.75,.2,1) both}
-.mueve .hero .linea+.linea>span{animation-delay:.14s}
+.mueve :is(.hero,.heroq) .linea{display:block;overflow:clip;padding-bottom:.12em;margin-bottom:-.12em}
+.mueve :is(.hero,.heroq) .linea>span{display:block;animation:sube 1s cubic-bezier(.2,.75,.2,1) both}
+.mueve :is(.hero,.heroq) .linea+.linea>span{animation-delay:.14s}
 @keyframes sube{from{transform:translateY(105%)}}
-.mueve .vid{animation:telon 1.1s .1s cubic-bezier(.7,0,.2,1) backwards}
+.mueve .vid:not(.visto){animation:telon 1.1s .1s cubic-bezier(.7,0,.2,1) backwards}
 @keyframes telon{from{clip-path:inset(48% -9px 48% -9px)}to{clip-path:inset(-9px)}}
 .js .quiz .qbody{animation:in .28s ease-out}
 @keyframes in{from{opacity:0;transform:translateX(12px)}}
@@ -304,6 +357,8 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
 <header class="top" id="top"><div class="wrap"><a href="#inicio"><img src="media/logo.png" alt="" width="200" height="159">Dra. Marina Cassella</a><small>Las Cañitas</small></div></header>
 
 <main>
+<!-- Versiones (las arma versiones.py): lo que está entre «solo:…» y «/solo» va solo en esas; <template data-v="precio"> se abre solo en la precio -->
+<!-- solo:larga,fija -->
 <section class="hero dark seda" id="inicio"><canvas aria-hidden="true"></canvas><div class="wrap">
   <p class="pre" id="hPre"></p>
   <h1 id="hTitle"></h1>
@@ -323,6 +378,23 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
   </ul>
   <div class="pasa" aria-hidden="true"><i></i><i></i><i></i></div>
 </div></div></section>
+<!-- /solo -->
+<template data-v="precio">
+<section class="heroq dark seda" id="inicio"><canvas aria-hidden="true"></canvas><div class="wrap">
+  <div class="et">
+    <div class="tit"><p class="pre" id="hPre"></p><h1 id="hTitle"></h1></div>
+    <div class="vid" id="vid"></div>
+    <p class="sub">Planes <b id="piso"></b>, según tu evaluación. Cinco preguntas para saber si es para vos.</p>
+    <p class="confia" id="confia"></p>
+  </div>
+  <div class="quiz" id="calificar" aria-live="polite" data-clarity-mask="true"></div>
+</div></section>
+
+<section id="valores"><div class="wrap">
+  <h2>Lo que sale, <em>antes de empezar</em></h2>
+  <dl class="precios" id="precios"></dl>
+</div></section>
+</template>
 
 <section class="noche escena" id="protocolo"><div class="fijo"><div class="wrap">
   <div class="pila" id="pila" aria-hidden="true"><div class="pl"><b>C</b></div><div class="pl"><b>A</b></div><div class="pl"><b>S</b></div><div class="pl"><b>S</b></div></div>
@@ -336,6 +408,7 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
   </ol>
 </div></div></section>
 
+<!-- solo:larga,fija -->
 <section id="consulta"><div class="wrap">
   <h2>Un programa, <em>no una sesión</em></h2>
   <ol class="pasos">
@@ -347,6 +420,7 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
   <figure class="sala"><div class="foto"><img src="media/sala.jpg" alt="Consultorio con escritorio de madera, camilla y ventanal" width="571" height="1000" loading="lazy"></div><figcaption>El consultorio, en Migueletes 1188, 7.º A, Las Cañitas. Trato reservado y turnos respetados.</figcaption></figure>
 </div></section>
 
+<!-- /solo -->
 <section id="para_vos"><div class="wrap">
   <h2>No es <em>para todas</em></h2>
   <p class="lead">Decir cuándo no conviene también es parte de mi trabajo.</p>
@@ -376,6 +450,7 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
   <div class="flechas"><button type="button" id="resA" aria-label="Reseña anterior"><svg class="svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" id="resB" aria-label="Reseña siguiente"><svg class="svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
 </div></section>
 
+<!-- solo:larga,fija -->
 <section class="eval dark seda" id="evaluacion"><canvas aria-hidden="true"></canvas><div class="wrap">
   <div class="et"><h2>Tu evaluación <em>empieza acá</em></h2>
   <p class="lead">Contame qué buscás. Si el protocolo es para vos, coordinamos por WhatsApp.</p></div>
@@ -383,6 +458,7 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
   <figure class="junto"><blockquote>“[…] con atención personalizada, escuchando al otro para ofrecer los tratamientos adecuados.”</blockquote><figcaption>Haydee P., reseña en Google</figcaption></figure>
 </div></section>
 
+<!-- /solo -->
 <section id="dudas"><div class="wrap">
   <h2>Antes de <em>decidir</em></h2>
   <div class="qa" id="qa"></div>
@@ -404,6 +480,7 @@ footer b{color:#fff;font:500 24px/1.2 var(--serif)}
 {
 /* ===== Configuración ===== */
 const CFG={
+  version:'larga',                           // larga · fija · precio. La cambia versiones.py: acá queda siempre 'larga'
   draft:true,                                // false para publicar: saca la barra y las marcas punteadas (lo hace publicar_vercel.sh)
   revision:true,
   wa:'',
@@ -436,7 +513,7 @@ if(CFG.draft)document.body.classList.add('draft');
 const qs=new URLSearchParams(location.search);
 const vkey=Object.hasOwn(VAR,qs.get('v')||'')?qs.get('v'):'general',V=VAR[vkey];
 $('#hPre').textContent=V.pre;$('#hTitle').innerHTML=V.h.split('|').map(l=>`<span class="linea"><span>${mark(l)}</span></span>`).join(' ');
-document.body.classList.add(calm?'html-lista':'mueve');
+document.body.classList.add(calm?'html-lista':'mueve','v-'+CFG.version);
 const DATOS=[[CFG.dra.matricula,'Matrícula: a confirmar'],[CFG.dra.anios,'Años de experiencia: su web dice más de 25, a confirmar']].map(([v,falta])=>v?`<span>${esc(v)}</span>`:CFG.draft?`<span class="tbd">${falta}</span>`:'');
 $('#data').innerHTML=DATOS.join('')||'<span>Consultorio en Las Cañitas, CABA</span>';
 /* franja de confianza y pie: la ley pide nombre, profesión, matrícula y domicilio */
@@ -466,14 +543,14 @@ if(CFG.clarity){const t=document.createElement('script');t.async=1;t.src='https:
 window.dataLayer=window.dataLayer||[];
 const META={quiz_start:'MC_Inicio',form_view:'MC_UltimoPaso',quiz_exit:'MC_Cierre'};
 const ya=new Set(),oyo=new Set();
-const dl=(ev,p={})=>{dataLayer.push(Object.assign({event:ev,variante:vkey},p));
+const dl=(ev,p={})=>{dataLayer.push(Object.assign({event:ev,landing:CFG.version,variante:vkey},p));
   let n=META[ev];
   if(ev==='quiz_exit'&&p.motivo==='cuando')n='MC_MasAdelante';
   if(ev==='seccion_vista'&&p.seccion==='para_vos')n='MC_Recorrido';
   if(ev==='video_sonido'||(ev==='video_progress'&&p.video_pct===50)){oyo.add(ev);if(oyo.size===2)n='MC_Video50'}
   try{if(n&&!ya.has(n)&&window.fbq){ya.add(n);fbq('trackCustom',n)}}catch(e){}
   try{clarity('event',ev==='seccion_vista'?'seccion_'+p.seccion:ev);if(p.motivo)clarity('set','cierre',p.motivo);if(p.prioridad)clarity('set','prioridad',String(p.prioridad))}catch(e){}};
-try{clarity('set','variante',vkey);['utm_source','utm_campaign','utm_content'].forEach(k=>{if(origen[k])clarity('set',k,origen[k])})}catch(e){}
+try{clarity('set','landing',CFG.version);clarity('set','variante',vkey);['utm_source','utm_campaign','utm_content'].forEach(k=>{if(origen[k])clarity('set',k,origen[k])})}catch(e){}
 {const wait=new Map(),seen=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(seen.has(id))return;
   if(e.isIntersecting)wait.set(id,setTimeout(()=>{seen.add(id);dl('seccion_vista',{seccion:id})},700));else clearTimeout(wait.get(id))}),{rootMargin:'-45% 0px -50% 0px'});
  $$('main>section[id]').forEach(s=>io.observe(s))}
@@ -485,16 +562,32 @@ try{clarity('set','variante',vkey);['utm_source','utm_campaign','utm_content'].f
  Object.assign(v,{poster:CFG.video.poster,muted:true,autoplay:!calm,loop:true,playsInline:true,preload:'metadata'});v.setAttribute('playsinline','');v.setAttribute('muted','');
  const ON='<svg class="svg" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',OFF='<svg class="svg" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>';
  const mk=(c,l,h)=>{const b=document.createElement('button');b.type='button';b.className=c;b.setAttribute('aria-label',l);b.innerHTML=h;return b};
- const go=mk('vgo','Ver el video de la Dra. Marina Cassella, con sonido','<span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></i>Tocá para escuchar</span>'),x=mk('vx','Cerrar el video','×'),snd=mk('vsnd','Activar el sonido',OFF),bar=document.createElement('i'),bk=document.createElement('div');
+ const go=mk('vgo','Ver el video de la Dra. Marina Cassella, con sonido','<span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></i>'+(CFG.version==='precio'?'Ver video':'Tocá para escuchar')+'</span>'),x=mk('vx','Cerrar el video','×'),snd=mk('vsnd','Activar el sonido',OFF),bar=document.createElement('i'),bk=document.createElement('div');
  bar.className='vbar';bk.className='vbk';box.closest('section').append(bk);box.append(v,bar,go,snd,x);
  const big=()=>matchMedia('(min-width:900px)').matches;let heard=false;
- const sound=on=>{carga();if(on&&!heard){heard=true;v.currentTime=0;v.loop=false;dl('video_sonido')}v.muted=!on;if(on)v.play().catch(()=>{});snd.innerHTML=on?ON:OFF;snd.setAttribute('aria-label',on?'Silenciar':'Activar el sonido')};
+ const sound=on=>{carga();if(on&&!heard){heard=true;v.currentTime=0;dl('video_sonido')}v.loop=!on;v.muted=!on;if(on)v.play().catch(()=>{});snd.innerHTML=on?ON:OFF;snd.setAttribute('aria-label',on?'Silenciar':'Activar el sonido')};
  const open=on=>{box.classList.toggle('open',on);bk.classList.toggle('on',on);sound(on);(on?x:go).focus({preventScroll:true})};
- go.onclick=()=>{if(big()){go.remove();sound(true);snd.focus({preventScroll:true})}else open(true)};
- x.onclick=bk.onclick=()=>open(false);snd.onclick=()=>{if(big())go.remove();sound(v.muted)};
+ /* se abre grande en el celular, desde la ventanita (fija) y desde la miniatura (precio); en la computadora suena en su lugar */
+ const aparte=()=>!big()||CFG.version==='precio'||box.classList.contains('pip');
+ go.onclick=()=>{if(!aparte()){box.classList.add('oida');sound(true);snd.focus({preventScroll:true})}else open(true)};
+ x.onclick=bk.onclick=()=>open(false);snd.onclick=()=>{if(!aparte())box.classList.add('oida');sound(v.muted)};
  addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')open(false);if(e.key==='Tab'){e.preventDefault();(document.activeElement===x?snd:x).focus()}});
- addEventListener('resize',()=>{if(big()&&box.classList.contains('open'))open(false)});
- const sent=new Set();v.addEventListener('timeupdate',()=>{if(!v.duration)return;const p=v.currentTime/v.duration*100;bar.style.width=p+'%';for(const m of[25,50,75,95])if(heard&&p>=m&&!sent.has(m)){sent.add(m);dl('video_progress',{video_pct:m})}});
+ addEventListener('resize',()=>{if(!aparte()&&box.classList.contains('open'))open(false)});
+ const sent=new Set();v.addEventListener('timeupdate',()=>{if(!v.duration)return;const p=v.currentTime/v.duration*100;bar.style.width=p+'%';for(const m of[25,50,75,95])if(heard&&!v.muted&&p>=m&&!sent.has(m)){sent.add(m);dl('video_progress',{video_pct:m})}});
+ setTimeout(()=>box.classList.add('visto'),1400);
+ /* versión fija: ventanita desde que el video sale de la pantalla hasta el cuestionario. Se esconde donde taparía texto
+    (las capas, en el celular). La × la cierra del todo. Con «reducir movimiento» no aparece */
+ if(CFG.version==='fija'&&!calm){
+  const h=document.createElement('div'),px=mk('pipx','Cerrar la ventanita del video','×');h.className='hueco';h.setAttribute('aria-hidden','true');box.after(h);box.append(px);
+  const media=()=>{if(!box.matches('.pip,.open')){h.style.width=box.offsetWidth+'px';h.style.height=box.offsetHeight+'px'}};
+  const tapan=[$('#evaluacion'),$('#protocolo')];let fuera=false,cerrada=false;
+  const ver=()=>{const sp=box.matches('.pip,.open')?h:box,b=sp.getBoundingClientRect(),f=!cerrada&&b.bottom<56;
+   if(f!==fuera&&!box.classList.contains('open')){if(f)media();fuera=f;box.classList.toggle('pip',f);if(f&&!v.muted)sound(false);if(f)go.setAttribute('aria-label','Abrir el video de la Dra. Marina Cassella, con sonido')}
+   const y=innerHeight*.75;box.classList.toggle('tapa',tapan.some((s,i)=>{if(i&&big())return false;const q=s.getBoundingClientRect();return q.top<y&&q.bottom>innerHeight*.4}))};
+  px.onclick=()=>{cerrada=true;ver();v.pause();dl('pip_cerrar')};
+  go.addEventListener('click',()=>{if(box.classList.contains('pip'))dl('pip_abrir')});
+  addEventListener('scroll',ver,{passive:true});addEventListener('resize',ver);
+ }
 }
 
 /* ===== movimiento: escenas atadas al scroll, seda, fotos y entradas ===== */
@@ -507,7 +600,7 @@ if(!calm){
  const avance=sec=>{const b=sec.getBoundingClientRect();return lim(-b.top/(b.height-innerHeight))};
  const esp=$('#espejo'),pro=$('#protocolo'),fotos=$$('.foto');let pend=false;
  const paso=()=>{pend=false;
-  const e=Math.min(2,Math.floor(avance(esp)*3));if(esp.dataset.i!=e){esp.dataset.i=e;cuadro(esp,e);esp.querySelectorAll('.pasa i').forEach((x,k)=>x.classList.toggle('on',k<=e))}
+  const e=esp&&Math.min(2,Math.floor(avance(esp)*3));if(esp&&esp.dataset.i!=e){esp.dataset.i=e;cuadro(esp,e);esp.querySelectorAll('.pasa i').forEach((x,k)=>x.classList.toggle('on',k<=e))}
   const p=avance(pro),n=Math.min(5,Math.floor(p*6)),vista=lim(1-pro.getBoundingClientRect().top/innerHeight),j=suave(lim(vista*.35+p*5-.1)),L=pl[0].offsetWidth,ancho=Math.min(pila.offsetWidth/2-L*.55,L*1.5);
   if(pro.dataset.i!=n){pro.dataset.i=n;cuadro(pro,n)}
   pl.forEach((x,i)=>{const [a,b,g,piso]=PL[i],on=n===5||n===i+1,s=1-j;x.classList.toggle('on',on);
@@ -517,7 +610,7 @@ if(!calm){
  const pedir=()=>{if(!pend){pend=true;requestAnimationFrame(paso)}};
  addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);addEventListener('load',pedir);paso();
  /* entradas */
- $$('#para_vos h2,#para_vos .lead,.fit h3,.fit li,#consulta h2,.pasos li,.sala,.doc .txt>*,#resenas h2,#resenas .lead,.res,#evaluacion h2,#evaluacion .lead,.quiz,.junto,#dudas h2,.qa').forEach(e=>{e.dataset.r='';const m=[...e.parentElement.children].indexOf(e);if(e.tagName==='LI')e.style.setProperty('--k',m)});
+ $$('#para_vos h2,#para_vos .lead,.fit h3,.fit li,#consulta h2,.pasos li,.sala,.doc .txt>*,#resenas h2,#resenas .lead,.res,#evaluacion h2,#evaluacion .lead,.eval .quiz,#valores h2,.precios div,.junto,#dudas h2,.qa').forEach(e=>{e.dataset.r='';const m=[...e.parentElement.children].indexOf(e);if(e.tagName==='LI')e.style.setProperty('--k',m)});
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  requestAnimationFrame(()=>$$('[data-r]').forEach(e=>io.observe(e)));
 }
@@ -627,13 +720,16 @@ const send=async()=>{
   if(window.fbq&&CFG.pixel){fbq('init',CFG.pixel,ud);fbq('trackCustom',CFG.metaEvento,{},{eventID:id})}
   /* al CRM, solo lo que hace falta para unir el chat y medir el anuncio: ninguna respuesta. Va como texto: con
      application/json el navegador pide permiso antes (CORS) y el envío se pierde al abrir WhatsApp */
-  if(CFG.webhook){const crm=JSON.stringify({token:'MC-WEB-'+(vkey==='general'?'G':vkey.toUpperCase())+'-'+uid().toUpperCase(),nombre:st.fn,apellido:st.ln,externalId:ud.external_id,
+  if(CFG.webhook){const crm=JSON.stringify({token:'MC-WEB'+({fija:'F',precio:'P'}[CFG.version]||'')+'-'+(vkey==='general'?'G':vkey.toUpperCase())+'-'+uid().toUpperCase(),nombre:st.fn,apellido:st.ln,externalId:ud.external_id,
       fbc:fbc()||undefined,fbp:cookie('_fbp')||undefined,gclid:origen.gclid,landingUrl:location.origin+'/',
       utm_source:origen.utm_source,utm_medium:origen.utm_medium,utm_campaign:origen.utm_campaign,utm_content:origen.utm_content,utm_term:origen.utm_term,
       evento:{nombre:CFG.metaEvento,id}});
     try{navigator.sendBeacon(CFG.webhook,crm)||fetch(CFG.webhook,{method:'POST',body:crm,keepalive:true,mode:'no-cors'}).catch(()=>{})}catch(e){}}
   dl('lead_qualified',{prioridad:p});
 };
+/* versión precio: los mismos valores, en grande y con qué los define */
+if($('#precios')){const c=CFG.valor,[ev,...resto]=c.consulta.split('. ');$('#piso').textContent=c.protocolo.toLowerCase().replace('usd','USD');
+ $('#precios').innerHTML=[['Tu evaluación',ev,(resto.join('. ')+'. ').replace(/^\. $/,'')+'Una hora, en persona y con la Dra. Cassella. Te llevás tu plan por escrito.'],['Tu plan CASS',c.protocolo,'Depende de las capas que necesites y de las etapas. Lo sabés en la evaluación, antes de decidir.'],['Facilidades',c.pago.split(', ')[0],(c.pago.split(', ')[1]||'').replace(/^./,x=>x.toUpperCase())+'.']].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd><b><span class="tbd">${esc(x[1])}</span></b><p>${esc(x[2])}</p></dd></div>`).join('')}
 const box=$('#calificar');let formSeen=false;
 const draw=()=>{
   const n=st.i,q=Q[n];let h;
@@ -684,7 +780,7 @@ draw();
 /* ===== avance y botón fijo ===== */
 const bar=$('#top');addEventListener('scroll',()=>bar.style.setProperty('--p',Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))),{passive:true});
 {const see=new Map(),io=new IntersectionObserver(es=>{es.forEach(e=>see.set(e.target,e.isIntersecting));const on=![...see.values()].some(Boolean),s=$('#sticky');s.classList.toggle('on',on);s.setAttribute('aria-hidden',!on);s.firstElementChild.tabIndex=on?0:-1});
- [box,$('#ctaTop'),$('#ctaEnd')].forEach(e=>io.observe(e))}
+ [box,$('#ctaTop'),$('#ctaEnd')].filter(Boolean).forEach(e=>io.observe(e))}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#calificar"]');if(a)dl('cta_click',{ubicacion:a.closest('#sticky')?'barra_fija':a.id==='ctaTop'?'inicio':'cierre'})});
 }
 </script>
