@@ -412,7 +412,8 @@ const CFG={
   metaEvento:'MC_Completo',                  // conversión (evento personalizado, sin parámetros). Solo sale con leads calificados
   clarity:'',
   /* LO CONFIRMA MARINA. Lo que quede vacío no se publica: en borrador aparece como dato que falta */
-  valor:{consulta:'$50.000. Se reintegran si hacés el tratamiento',protocolo:'',pago:'3 cuotas sin interés, miércoles y viernes'}, // los pasó por WhatsApp; falta su OK para mostrarlos. protocolo: 'desde $…'
+  valor:{consulta:'$50.000. Se reintegran si hacés el tratamiento',protocolo:'Desde USD 500',pago:'3 cuotas sin interés, miércoles y viernes'}, // consulta y cuotas: los pasó Marina por WhatsApp; falta su OK para mostrarlos
+  piso:'USD 500',                            // filtro de inversión, definido por Tobias el 28/12. Si cambia, cambiar también valor.protocolo
   google:{nota:'4,9',resenas:26},            // su ficha de Google, vista el 28/12/2026. Actualizar antes de publicar
   dra:{matricula:'',anios:''},               // matricula:'M.N. …' · anios:'Más de 25 años de experiencia' (figura en su web, a confirmar)
   video:{src:'media/dra.mp4',poster:'media/dra.jpg'}, // reel «Tratamientos sueltos», gancho A, editado el 17/12
@@ -572,7 +573,7 @@ const Q=[
   no:{2:'Para armar tu plan necesito evaluarte en persona. Si más adelante podés venir a Las Cañitas, escribime por acá.'}},
  {k:'cuando',t:'¿Cuándo te gustaría empezar?',o:['Lo antes posible','En las próximas semanas','Solo estoy averiguando'],wa:['lo antes posible','en las próximas semanas'],
   no:{2:'Está bien tomarse el tiempo. En mi Instagram cuento cómo trabajo. Cuando quieras avanzar, volvé y coordinamos.'}},
- {k:'pago',valor:true,t:'¿Querés avanzar con esta inversión?',h:'El protocolo es un plan por etapas, a tu medida. El valor final lo define tu diagnóstico, y lo sabés antes de decidir.',o:['Sí, quiero avanzar','Sí, en cuotas','Por ahora no'],wa:['puedo hacerla','puedo hacerla, en cuotas'],
+ {k:'pago',valor:true,t:`¿Estás dispuesta a invertir desde ${CFG.piso} en tu plan?`,h:'El valor final depende de lo que indique tu evaluación, y lo sabés antes de decidir.',o:['Sí, estoy dispuesta','Sí, en cuotas','Por ahora no'],wa:[`desde ${CFG.piso}, sí`,`desde ${CFG.piso}, en cuotas`],
   no:{2:'Prefiero que lo sepas antes de venir. Si más adelante querés avanzar, escribime por acá.'}}
 ];
 /* devolución antes de la inversión: qué capas miraría primero según lo que contó. No es un diagnóstico.
